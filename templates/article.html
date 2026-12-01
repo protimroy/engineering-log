@@ -4,8 +4,9 @@
     <meta charset="utf-8">
     <title>{{title}} · Engineering-Log</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="{{description}}">
+    {{& seo.head}}
     {{& theme.head}}
+    {{& page_assets.head}}
     {{& component.head}}
     <style>
       :root { color-scheme: light dark; --article-fg: #24272d; --article-muted: #555e6b; --article-line: #d7dce3; --article-panel: #f6f7f9; --article-link: #245b9a; }
@@ -49,6 +50,7 @@
       <footer class="site-footer"><a href="https://www.protimroy.com/">Protim Roy</a> © 2026 · Built with <a href="https://github.com/sea-grass/goku">Goku</a></footer>
     </div>
     {{& theme.body}}
+    {{& page_assets.body}}
     {{& component.body}}
   </body>
 </html>
