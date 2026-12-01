@@ -1,61 +1,60 @@
 ---
 slug: /
 title: Engineering-Log
-description: Hi, this is Protim. I am documenting most of my learnings in the fields of engineering, design, and programming/software dev related content, ..etc, here.
+description: Notes on engineering, software systems, design, and research infrastructure.
+canonical_url: "https://www.protimroy.com/engineering-log/"
 allow_html: true
 template: page.html
 ---
 
 <style>
-  .date {
-    font-family: 'Inter';
-    margin-left: -8.5px;
-  }
-
-  .postcontainer {
-    background-color: rgba(230, 230, 250, 0.25);
-    height: 75px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    
-    width: 100%;
-    position: relative;
-    padding-left: 10px;
-    box-sizing: border-box;
-  }
-  .postcontainer:hover {
-    border-left: 2px solid black;
-  }
-  .firstpost {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    text-decoration: none;
-  }
-  .post_title {
-    font-family: 'Inter';
-    font-size: 24px;
-    font-style: italic;
-    margin-top: -5%;
-    margin-right: -11%;
-  }
-  .post_text {
-    font-family: 'Inter';
+  .engineering-index { width: 100%; border-collapse: collapse; }
+  .engineering-index .postcontainer { display: table-row; background: transparent; }
+  .engineering-index .postcontainer > td { vertical-align: top; overflow-wrap: anywhere; }
+  .engineering-index .post_title,
+  .engineering-index .post_text,
+  .engineering-index .post_date { display: block; font: inherit; }
+  .engineering-index .post_title { font-weight: 600; }
+  .engineering-index .post_text,
+  .engineering-index .post_date { font-size: inherit; font-weight: normal; }
+  .engineering-index .series-head .post_title { font-weight: 700; }
+  .engineering-index .series-chapter > td { padding-left: 1.25rem; }
+  @media (max-width: 600px) {
+    .engineering-index .series-chapter > td { padding-left: .75rem; }
   }
 </style>
 
-<table class="table">
+<table class="engineering-index">
+  <tbody>
+    <tr class="postcontainer series-head">
+      <td>
+        <span class="post_title"><a href="/engineering-log/ai-assisted-research-lab-thread/">Building an AI-Assisted Research Lab</a></span>
+        <span class="post_text">Research strategy, compute constraints, agent orchestration and experimental infrastructure</span>
+        <time class="post_date" datetime="2026-12-01">December 1, 2026</time>
+      </td>
+    </tr>
+    <tr class="postcontainer series-chapter">
+      <td>
+        <span class="post_title"><a href="/engineering-log/ai-assisted-research-lab/">Designing a Compute-Constrained, AI-Assisted Research Lab</a></span>
+        <span class="post_text">Part I — Strategy, operational architecture and evidence governance</span>
+        <time class="post_date" datetime="2026-12-01">December 1, 2026</time>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+<table class="engineering-index">
   <thead>
     <tr>
-      <th><div class="date">APRIL 2025</div></th>
+      <th>April 2025</th>
     </tr>
   </thead>
   <tbody>
     <tr class="postcontainer">
       <td>
-        <span class="post_title">Data Engineering</span>
-        <span class="post_text"><br><br><a href="https://www.protimroy.com/engineering-log/dagster">Setting up dagster for data ingestion.</a></span>
+        <span class="post_title"><a href="/engineering-log/dagster/">Data Engineering</a></span>
+        <span class="post_text">Setting up Dagster for data ingestion.</span>
+        <time class="post_date" datetime="2025-04-08">April 8, 2025</time>
       </td>
     </tr>
   </tbody>
