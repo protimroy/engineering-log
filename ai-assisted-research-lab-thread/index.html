@@ -1,13 +1,15 @@
+<!-- Static deployment from source 6ddc4e6bc4b6d83b380e01270fe1e0a527ccce83; full Goku rebuild pending. -->
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8">
     <title>Building an AI-Assisted Research Lab · Engineering-Log</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="canonical" href="https://www.protimroy.com/engineering-log/ai-assisted-research-lab-thread/"><meta name="description" content="An engineering thread on research strategy, infrastructure, agent orchestration, reproducibility, and compute economics."><meta property="og:title" content="Building an AI-Assisted Research Lab"><meta property="og:type" content="article"><meta property="og:url" content="https://www.protimroy.com/engineering-log/ai-assisted-research-lab-thread/"><meta property="og:description" content="An engineering thread on research strategy, infrastructure, agent orchestration, reproducibility, and compute economics."><meta name="twitter:description" content="An engineering thread on research strategy, infrastructure, agent orchestration, reproducibility, and compute economics."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Building an AI-Assisted Research Lab">
-    <link rel="stylesheet" type="text/css" href="/engineering-log/bulma.css" />
+    <meta name="description" content="An engineering thread on research strategy, infrastructure, agent orchestration, reproducibility, and compute economics.">
+    <link rel="canonical" href="https://www.protimroy.com/engineering-log/ai-assisted-research-lab-thread/">
+    <link rel="stylesheet" href="/engineering-log/bulma.css">
     
-    <link rel="stylesheet" type="text/css" href="/engineering-log/component.css" />
+    
     <style>
       :root { color-scheme: light dark; --article-fg: #24272d; --article-muted: #555e6b; --article-line: #d7dce3; --article-panel: #f6f7f9; --article-link: #245b9a; }
       @media (prefers-color-scheme: dark) { :root { --article-fg: #e7ebf1; --article-muted: #b9c2cf; --article-line: #485363; --article-panel: #242c37; --article-link: #9ac7ff; } }
@@ -44,29 +46,21 @@
         <p class="article-dek">An engineering thread on research strategy, infrastructure, agent orchestration, reproducibility, and compute economics.</p>
       </header>
       <div class="article-grid">
-        <aside class="article-toc" aria-label="Table of contents"><nav class="table-of-contents"><p class="menu-label">Contents</p><ul class="menu-list"><li class="toc-level-2"><a href="#read-the-thread">Read the thread</a></li><li class="toc-level-2"><a href="#scope-and-status">Scope and status</a></li></ul></nav></aside>
-        <main class="article-content"><div class="content"><p>
-Engineering thread · December 1, 2026</p><p>
-<strong>How can an independent researcher build an effective research environment under severe compute, personnel and financial constraints?</strong></p><p>
-This series treats research engineering as a systems problem. Its subject is the operating environment that makes scientific work possible: how questions are selected, experiments are specified and executed, compute is allocated, evidence is retained, and findings are reviewed.</p><p>
-The reference point is a single-researcher lab with a local GPU workstation, on-demand cloud accelerators, and AI-assisted development. The aim is not to recreate a frontier lab at smaller scale, but to adopt the practices that make empirical research effective at this scale.</p><h2 id="read-the-thread">Read the thread</h2>
-<ol>
-<li>
-<strong><a href="/engineering-log/engineering-log/ai-assisted-research-lab/">Part I — Designing a compute-constrained, AI-assisted research lab</a></strong>. Research strategy, operational constraints, experimental lanes, evidence gates and a proposed lab operating model.</li><li>
-<strong>Part II — Research infrastructure</strong> (planned). Local execution, environments, compute inventory, run tracking and artifact storage.</li><li>
-<strong>Part III — Multi-agent research orchestration</strong> (planned). Task specifications, isolated worktrees, approvals, resource locks and recovery.</li><li>
-<strong>Part IV — Experimental integrity</strong> (planned). Protocol versioning, controls, evidence manifests, replay and review.</li><li>
-<strong>Part V — Research compute economics</strong> (planned). Measurement of cost, latency, FLOPs, memory and energy.</li><li>
-<strong>Part VI — Measuring research velocity</strong> (planned). Question-to-evidence latency, bottlenecks and rework.</li><li>
-<strong>Part VII — Operating the lab</strong> (planned). Observed failures, trade-offs and architecture revisions.</li></ol><h2 id="scope-and-status">Scope and status</h2>
-<p>
-The chapters will be separate pages, each with its own scope, engineering decisions, evidence, and limitations. Planned chapters are not published articles. Proposed infrastructure is distinguished from implemented and tested infrastructure.</p><p>
-Scientific questions and experiment findings belong on <a href="/engineering-log/pro-log/">Pro-Log</a>. This thread documents the engineering of the research process, not a unified scientific theory or a claim of frontier-scale capability.</p></div></main>
+        <aside class="article-toc" aria-label="Table of contents"><ul><li><a href="#read-the-thread">Read the thread</a></li><li><a href="#scope-and-status">Scope and status</a></li></ul></aside>
+        <main class="article-content"><div class="content"><p>Engineering thread · December 1, 2026</p>
+<p><strong>How can an independent researcher build an effective research environment under severe compute, personnel and financial constraints?</strong></p>
+<p>This series treats research engineering as a systems problem. Its subject is the operating environment that makes scientific work possible: how questions are selected, experiments are specified and executed, compute is allocated, evidence is retained, and findings are reviewed.</p>
+<p>The reference point is a single-researcher lab with a local GPU workstation, on-demand cloud accelerators, and AI-assisted development. The aim is not to recreate a frontier lab at smaller scale, but to adopt the practices that make empirical research effective at this scale.</p>
+<h2 id="read-the-thread">Read the thread</h2>
+<ol><li><strong><a href="/engineering-log/ai-assisted-research-lab/">Part I — Designing a compute-constrained, AI-assisted research lab</a></strong>. Research strategy, operational constraints, experimental lanes, evidence gates and a proposed lab operating model.</li><li><strong>Part II — Research infrastructure</strong> (planned). Local execution, environments, compute inventory, run tracking and artifact storage.</li><li><strong>Part III — Multi-agent research orchestration</strong> (planned). Task specifications, isolated worktrees, approvals, resource locks and recovery.</li><li><strong>Part IV — Experimental integrity</strong> (planned). Protocol versioning, controls, evidence manifests, replay and review.</li><li><strong>Part V — Research compute economics</strong> (planned). Measurement of cost, latency, FLOPs, memory and energy.</li><li><strong>Part VI — Measuring research velocity</strong> (planned). Question-to-evidence latency, bottlenecks and rework.</li><li><strong>Part VII — Operating the lab</strong> (planned). Observed failures, trade-offs and architecture revisions.</li></ol>
+<h2 id="scope-and-status">Scope and status</h2>
+<p>The chapters will be separate pages, each with its own scope, engineering decisions, evidence, and limitations. Planned chapters are not published articles. Proposed infrastructure is distinguished from implemented and tested infrastructure.</p>
+<p>Scientific questions and experiment findings belong on <a href="/pro-log/">Pro-Log</a>. This thread documents the engineering of the research process, not a unified scientific theory or a claim of frontier-scale capability.</p></div></main>
       </div>
       <footer class="site-footer"><a href="https://www.protimroy.com/">Protim Roy</a> © 2026 · Built with <a href="https://github.com/sea-grass/goku">Goku</a></footer>
     </div>
-    <script src="/engineering-log/htmx.js"></script>
     
-    <script src="/engineering-log/component.js"></script>
+    
+    
   </body>
 </html>
