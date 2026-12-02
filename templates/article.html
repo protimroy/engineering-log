@@ -32,6 +32,7 @@
       @media (min-width: 1024px) { .article-grid { grid-template-columns: minmax(0,12rem) minmax(0,1fr); align-items: start; } }
       @media (max-width: 600px) { .article-shell { padding: 1.5rem 1rem 3rem; } .article-grid { gap: 1rem; } }
     </style>
+    <link rel="stylesheet" href="{{asset scientific-publishing.css}}">
   </head>
   <body>
     <div class="article-shell">
@@ -45,7 +46,7 @@
       </header>
       <div class="article-grid">
         <aside class="article-toc" aria-label="Table of contents">{{& toc}}</aside>
-        <main class="article-content"><div class="content">{{& content}}</div></main>
+        <main class="article-content"><div class="content" id="content">{{& content}}</div></main>
       </div>
       <footer class="site-footer"><a href="https://www.protimroy.com/">Protim Roy</a> © 2026 · Built with <a href="https://github.com/sea-grass/goku">Goku</a></footer>
     </div>
