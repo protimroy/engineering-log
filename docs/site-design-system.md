@@ -1,0 +1,7 @@
+# Publishing design contract — Engineering Log reference
+
+The deployed Engineering Log index and /engineering-log/dagster/ define the accepted visual reference. Use the existing Goku/Bulma section, container, navbar, apple-title icon, title/subtitle typography, desktop 75% content scale and mobile 16px reflow. No new palette, alternate article shell, fixed reading width, ornamental hero or article-specific typography. The article template is the same page shell with an optional inline Contents disclosure and scientific content. Distill-style diagrams, interactive experiments, mathematical exposition, citations, evidence tables, animations and static fallbacks are content components, not a global page theme.
+
+Canonical shared sources: engineering-log/templates/page.html, engineering-log/assets/site-design.css. Keep identical copies in all three site repositories. Scientific components consume Bulma theme tokens; data-series colors may vary for semantic reasons. Preserve archival evidence and URLs. The existing gallery and search tools can use specialized controls; their visual frame must not dictate article layout.
+
+Validate generated pages and screenshots in both schemes at phone/tablet/desktop widths. Check common computed typography, navigation and shell against the ordinary page template, and preserve local data scrolling and interactive behavior. A passing browser audit is not a substitute for manual visual review.

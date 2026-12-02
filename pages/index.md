@@ -7,23 +7,6 @@ allow_html: true
 template: page.html
 ---
 
-<style>
-  .engineering-index { width: 100%; border-collapse: collapse; }
-  .engineering-index .postcontainer { display: table-row; background: transparent; }
-  .engineering-index .postcontainer > td { vertical-align: top; overflow-wrap: anywhere; }
-  .engineering-index .post_title,
-  .engineering-index .post_text,
-  .engineering-index .post_date { display: block; font: inherit; }
-  .engineering-index .post_title { font-weight: 600; }
-  .engineering-index .post_text,
-  .engineering-index .post_date { font-size: inherit; font-weight: normal; }
-  .engineering-index .series-head .post_title { font-weight: 700; }
-  .engineering-index .series-chapter > td { padding-left: 1.25rem; }
-  @media (max-width: 600px) {
-    .engineering-index .series-chapter > td { padding-left: .75rem; }
-  }
-</style>
-
 <table class="engineering-index">
   <tbody>
     <tr class="postcontainer series-head">

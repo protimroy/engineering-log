@@ -1,62 +1,56 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="utf-8">
-    <title>{{title}} · Engineering-Log</title>
+    <title>{{title}}</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    {{& seo.head}}
     {{& theme.head}}
     {{& page_assets.head}}
     {{& component.head}}
-    <style>
-      :root { color-scheme: light dark; --article-fg: #24272d; --article-muted: #555e6b; --article-line: #d7dce3; --article-panel: #f6f7f9; --article-link: #245b9a; }
-      @media (prefers-color-scheme: dark) { :root { --article-fg: #e7ebf1; --article-muted: #b9c2cf; --article-line: #485363; --article-panel: #242c37; --article-link: #9ac7ff; } }
-      .article-shell { box-sizing: border-box; width: 100%; max-width: 72rem; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; color: var(--article-fg); }
-      .article-topbar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 2rem; padding-bottom: .75rem; border-bottom: 1px solid var(--article-line); font-size: .95rem; }
-      .article-topbar a { color: inherit; }
-      .article-header { margin-bottom: 2rem; }
-      .article-title { margin-bottom: 1rem; line-height: 1.1; }
-      .article-dek { max-width: 44rem; margin: 0; color: var(--article-muted); font-size: 1.15rem; }
-      .article-grid { display: grid; grid-template-columns: minmax(0,1fr); gap: 2rem; min-width: 0; }
-      .article-toc { padding: 1rem 1.1rem; border: 1px solid var(--article-line); background: var(--article-panel); }
-      .article-toc:empty { display: none; }
-      .article-toc a { color: var(--article-muted); }
-      .article-content { min-width: 0; width: 100%; max-width: 46rem; }
-      .article-content .content { color: var(--article-fg); font-size: 1rem; line-height: 1.7; overflow-wrap: anywhere; }
-      .article-content .content a { color: var(--article-link); }
-      .article-content .content p, .article-content .content li { color: inherit; }
-      .article-content .content > h6 { margin: 2.4rem 0 .8rem; font-size: .85rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: inherit; }
-      .article-content .content table { display: block; max-width: 100%; overflow-x: auto; }
-      .article-content .content img, .article-content .content svg { max-width: 100%; height: auto; }
-      .article-content .content pre { max-width: 100%; overflow-x: auto; padding: 1rem 1.15rem; border: 1px solid var(--article-line); background: var(--article-panel); color: var(--article-fg); }
-      @media (min-width: 1024px) { .article-grid { grid-template-columns: minmax(0,12rem) minmax(0,1fr); align-items: start; } }
-      @media (max-width: 600px) { .article-shell { padding: 1.5rem 1rem 3rem; } .article-grid { gap: 1rem; } }
-    </style>
+    <style>.navbar-menu { box-shadow: none; }</style>
     <link rel="stylesheet" href="{{asset scientific-publishing.css}}">
+    <link rel="stylesheet" href="{{asset site-design.css}}">
   </head>
-  <body>
-    <div class="article-shell">
-      <nav class="article-topbar" aria-label="Site navigation">
-        <a href="https://www.protimroy.com/">Back home</a>
-        <a href="https://www.protimroy.com/search/">Search</a>
-        <a href="/engineering-log/">Engineering-Log</a>
-      </nav>
-      <header class="article-header">
-        <h1 class="title article-title">{{title}}</h1>
-        <p class="article-dek">{{description}}</p>
-      </header>
-      <div class="article-grid">
-        <details class="article-toc" open>
-          <summary>Contents</summary>
-          <div class="toc-inner">{{& toc}}</div>
-        </details>
-        <script>if (matchMedia('(max-width: 1023px)').matches) document.querySelector('.article-toc').open = false;</script>
-        <main class="article-content"><div class="content" id="content">{{& content}}</div></main>
+  <body class="site-reference">
+    <section class="section">
+      <div class="container">
+        <nav class="navbar mb-4" role="navigation">
+          <div class="navbar-menu is-active">
+            <div class="navbar-start">
+              <a href="https://www.protimroy.com/" class="navbar-item">Back home</a>
+              <a href="https://www.protimroy.com/search/" class="navbar-item">Search</a>
+            </div>
+            <div class="navbar-end">
+
+            </div>
+          </div>
+        </nav>
       </div>
-      <footer class="site-footer"><a href="https://www.protimroy.com/">Protim Roy</a> © 2026 · Built with <a href="https://github.com/sea-grass/goku">Goku</a></footer>
-    </div>
+      <div class="container" id="content">
+        <h1 class="title">
+          <span class="icon-text">{{& lucide.apple}}
+            <span>{{title}}</span></span>
+        </h1>
+        <!-- Page metadata is exposed through discovery and SEO, not a visible debug table. -->
+        
+        <p class="subtitle" style="font-size:95%;" >{{ description }}</p>
+        <div class="article-content">
+          <details class="article-toc">
+            <summary>Contents</summary>
+            <div class="toc-inner">{{& toc}}</div>
+          </details>
+          <section class="content" style="font-size:75%;" >
+            {{& content}}
+          </section>
+          {{& page.nav}}
+        </div>
+        <footer class="site-footer"><a href="https://www.protimroy.com/">Protim Roy</a> © 2026 · Built with <a href="https://github.com/sea-grass/goku">Goku</a></footer>
+      </div>
+    </section>
     {{& theme.body}}
     {{& page_assets.body}}
+    <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@observablehq/plot@0.6.17/dist/plot.umd.min.js"></script>
     {{& component.body}}
   </body>
 </html>
