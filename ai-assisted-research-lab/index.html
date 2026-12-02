@@ -6,7 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="description" content="Part I: research strategy, experimental velocity, compute allocation, and evidence governance for an independent AI research lab."><meta property="og:title" content="Designing a Compute-Constrained, AI-Assisted Research Lab"><meta property="og:type" content="article"><meta property="og:description" content="Part I: research strategy, experimental velocity, compute allocation, and evidence governance for an independent AI research lab."><meta name="twitter:description" content="Part I: research strategy, experimental velocity, compute allocation, and evidence governance for an independent AI research lab."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Designing a Compute-Constrained, AI-Assisted Research Lab">
     <link rel="stylesheet" type="text/css" href="/engineering-log/bulma.css" />
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/styles/github.min.css">
+    <style>.goku-table-scroll{max-width:100%;overflow-x:auto;margin:1.25rem 0}.goku-table-scroll:focus-visible{outline:2px solid currentColor;outline-offset:2px}.goku-table-scroll>.goku-data-table{display:table;width:100%;max-width:none;border-collapse:collapse;margin:0;color:inherit}.goku-data-table th,.goku-data-table td{border-bottom:1px solid var(--article-line,var(--bulma-border,currentColor));padding:.5rem .65rem;vertical-align:top}.goku-data-table th{font-weight:600}.goku-data-table [style*=right]{font-variant-numeric:tabular-nums;white-space:nowrap}.scientific-figure{margin:1.5rem 0;max-width:100%}.scientific-figure img,.scientific-figure svg,.scientific-figure video{max-width:100%;height:auto}.scientific-figure audio{max-width:100%;width:100%}.scientific-figure figcaption{font-size:.9em;line-height:1.5;margin-top:.5rem}.katex-display{max-width:100%;overflow-x:auto;overflow-y:hidden}</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/styles/github.min.css">
     <link rel="stylesheet" type="text/css" href="/engineering-log/component.css" />
     <style>
       :root { color-scheme: light dark; --article-fg: #24272d; --article-muted: #555e6b; --article-line: #d7dce3; --article-panel: #f6f7f9; --article-link: #245b9a; }
@@ -45,6 +45,7 @@
     <div class="article-shell">
       <nav class="article-topbar" aria-label="Site navigation">
         <a href="https://www.protimroy.com/">Back home</a>
+        <a href="https://www.protimroy.com/search/">Search</a>
         <a href="/engineering-log/">Engineering-Log</a>
       </nav>
       <header class="article-header">
@@ -68,21 +69,54 @@ These are public examples of research-engineering practice, not descriptions of 
 <p>
 The current research directions include Function Space Programming, correlative learning, looped Transformers, neural memory and Agent Dynamics. The Noise and nanoGPT speedruns offer external benchmarks. Architectural intelligence from Farout LLMs and the adaptive persistent AI literature provides a way to monitor emerging work.</p><p>
 Shared infrastructure is appropriate; merging scientific hypotheses is not. Each program needs its own research question, baselines, assumptions, failure criteria and evidence.</p><p>
-I distinguish three levels of commitment:</p><p>
-| Commitment | Purpose | Resource policy |
-| --- | --- | --- |
-| Probe | Establish whether an idea merits further investigation | Bounded, inexpensive and easy to abandon |
-| Project | Test a specific mechanism against appropriate controls | Defined protocol and time/compute limits |
-| Program | Pursue a sustained scientific direction | Repeated evidence-based portfolio review |</p><p>
+I distinguish three levels of commitment:</p><div class="goku-table-scroll" role="region" aria-label="Data table" tabindex="0"><table class="goku-data-table">
+<thead>
+<tr>
+<th scope="col" style="text-align:left">
+Commitment</th><th scope="col" style="text-align:left">
+Purpose</th><th scope="col" style="text-align:left">
+Resource policy</th></tr></thead><tbody>
+<tr>
+<td style="text-align:left">
+Probe</td><td style="text-align:left">
+Establish whether an idea merits further investigation</td><td style="text-align:left">
+Bounded, inexpensive and easy to abandon</td></tr><tr>
+<td style="text-align:left">
+Project</td><td style="text-align:left">
+Test a specific mechanism against appropriate controls</td><td style="text-align:left">
+Defined protocol and time/compute limits</td></tr><tr>
+<td style="text-align:left">
+Program</td><td style="text-align:left">
+Pursue a sustained scientific direction</td><td style="text-align:left">
+Repeated evidence-based portfolio review</td></tr></tbody></table></div>
+<p>
 A program may remain exploratory or be paused, even if its repository already exists. The initial proposal is to limit primary experimental work to two programs at a time, with other directions supported by reading, mathematics and occasional bounded probes. This is a planning constraint rather than a permanent scientific priority.</p><h6 id="the-compute-envelope">The compute envelope</h6>
 <p>
-The starting configuration for this design is Windows with WSL, Python and uv, PyTorch and CUDA, and an RTX 3080 with 10 GB of VRAM. Local model inference and GPU training may contend for the same memory. Cloud H100 environments have been used for selected work; I do not treat them as continuously reserved capacity. The exact available resources must be measured before each campaign.</p><p>
-| Tier | Workload | Promotion requirement |
-| --- | --- | --- |
-| CPU | Analytic checks, unit tests, deterministic simulation and small proxies | Correctness and relevance |
-| Local GPU | Small neural networks, activation analysis and local inference | Memory and runtime preflight |
-| Cloud GPU | GPU-specific profiling, larger validation, distributed smoke tests | A documented limitation of local execution or a justified target workload |
-| Multi-GPU cloud | Competitive benchmarks or larger campaigns | Explicit budget approval and protocol parity |</p><p>
+The starting configuration for this design is Windows with WSL, Python and uv, PyTorch and CUDA, and an RTX 3080 with 10 GB of VRAM. Local model inference and GPU training may contend for the same memory. Cloud H100 environments have been used for selected work; I do not treat them as continuously reserved capacity. The exact available resources must be measured before each campaign.</p><div class="goku-table-scroll" role="region" aria-label="Data table" tabindex="0"><table class="goku-data-table">
+<thead>
+<tr>
+<th scope="col" style="text-align:left">
+Tier</th><th scope="col" style="text-align:left">
+Workload</th><th scope="col" style="text-align:left">
+Promotion requirement</th></tr></thead><tbody>
+<tr>
+<td style="text-align:left">
+CPU</td><td style="text-align:left">
+Analytic checks, unit tests, deterministic simulation and small proxies</td><td style="text-align:left">
+Correctness and relevance</td></tr><tr>
+<td style="text-align:left">
+Local GPU</td><td style="text-align:left">
+Small neural networks, activation analysis and local inference</td><td style="text-align:left">
+Memory and runtime preflight</td></tr><tr>
+<td style="text-align:left">
+Cloud GPU</td><td style="text-align:left">
+GPU-specific profiling, larger validation, distributed smoke tests</td><td style="text-align:left">
+A documented limitation of local execution or a justified target workload</td></tr><tr>
+<td style="text-align:left">
+Multi-GPU cloud</td><td style="text-align:left">
+Competitive benchmarks or larger campaigns</td><td style="text-align:left">
+Explicit budget approval and protocol parity</td></tr></tbody></table></div>
+<p>
 A CPU proxy cannot establish a speedup on H100 hardware. A small model cannot establish that a method scales. The tiering policy should help reject bad ideas inexpensively while preserving the distinction between proxy evidence and target-domain evidence.</p><p>
 Local environments should be reused when their versions are compatible. Dependency installation, model downloads and cloud provisioning should not be repeated without a concrete reason.</p><h6 id="the-operating-architecture">The operating architecture</h6>
 <p>
@@ -103,28 +137,62 @@ The proposed system separates the control plane, execution plane and evidence pl
 </code></pre><p>
 The researcher owns scientific direction, budget approval and interpretation. AI assistants can coordinate tasks, propose experiments, inspect literature, implement code and critique results. Deterministic workers execute the approved specification. An agent's assertion of success is not an execution artifact.</p><p>
 The existing <a href="https://github.com/protimroy/agent-dynamics">Agent Dynamics repository</a> is a starting point for orchestration experiments. Operational orchestration must remain distinct from the scientific study of agent dynamics. Reuse of a validated runner is preferable to constructing a second competing orchestrator.</p><p>
-The intended separation of responsibilities is:</p><p>
-| System | Canonical responsibility |
-| --- | --- |
-| GitHub | Code, executable protocols, configurations and evidence manifests |
-| Linear | Work commitments, dependencies, status and decisions to execute |
-| Notion | Scientific synthesis, literature and reusable research instructions |
-| MLflow (where appropriate) | Run-level metrics and artifact references |
-| Engineering Log | Engineering architecture, trade-offs and implementation retrospectives |
-| Pro-Log | Scientific methods, findings, limitations and negative results |</p><p>
+The intended separation of responsibilities is:</p><div class="goku-table-scroll" role="region" aria-label="Data table" tabindex="0"><table class="goku-data-table">
+<thead>
+<tr>
+<th scope="col" style="text-align:left">
+System</th><th scope="col" style="text-align:left">
+Canonical responsibility</th></tr></thead><tbody>
+<tr>
+<td style="text-align:left">
+GitHub</td><td style="text-align:left">
+Code, executable protocols, configurations and evidence manifests</td></tr><tr>
+<td style="text-align:left">
+Linear</td><td style="text-align:left">
+Work commitments, dependencies, status and decisions to execute</td></tr><tr>
+<td style="text-align:left">
+Notion</td><td style="text-align:left">
+Scientific synthesis, literature and reusable research instructions</td></tr><tr>
+<td style="text-align:left">
+MLflow (where appropriate)</td><td style="text-align:left">
+Run-level metrics and artifact references</td></tr><tr>
+<td style="text-align:left">
+Engineering Log</td><td style="text-align:left">
+Engineering architecture, trade-offs and implementation retrospectives</td></tr><tr>
+<td style="text-align:left">
+Pro-Log</td><td style="text-align:left">
+Scientific methods, findings, limitations and negative results</td></tr></tbody></table></div>
+<p>
 A proposed lab-ops repository would hold shared policies, skills, schemas and templates. It would not become the owner of individual scientific implementations. These integrations are architectural targets, not a claim that all systems have already been connected to one orchestrator.</p><h6 id="two-experimental-lanes">Two experimental lanes</h6>
 <p>
 The early discovery process should be lightweight. A pilot can use a single seed, a toy problem and an inexpensive control to determine whether a mechanism deserves investigation. Record its question, code revision, input data, resource ceiling, observed results and limitations. Treat changes made after observing results as exploratory.</p><p>
 A confirmatory experiment carries stronger obligations. Its protocol fixes the relevant comparison, evaluation split, metrics, stopping rules, acceptance criteria and resource limits before execution. Replicate with an appropriate seed design, estimate uncertainty, investigate leakage, and match budgets when the intended claim requires it. If a protocol changes, record an amendment; do not silently reinterpret exploration as confirmation.</p><p>
-A result moves through a maturity model, not a rigid waterfall:</p><p>
-| Level | Required evidence |
-| --- | --- |
-| L0 | A defined research question |
-| L1 | Exploratory observations or a plausible mechanism |
-| L2 | A discriminating effect against appropriate controls |
-| L3 | Robustness, ablations and reproducibility |
-| L4 | Meaningful competitiveness with credible alternatives |
-| L5 | Demonstrated utility in a consequential external task |</p><p>
+A result moves through a maturity model, not a rigid waterfall:</p><div class="goku-table-scroll" role="region" aria-label="Data table" tabindex="0"><table class="goku-data-table">
+<thead>
+<tr>
+<th scope="col" style="text-align:left">
+Level</th><th scope="col" style="text-align:left">
+Required evidence</th></tr></thead><tbody>
+<tr>
+<td style="text-align:left">
+L0</td><td style="text-align:left">
+A defined research question</td></tr><tr>
+<td style="text-align:left">
+L1</td><td style="text-align:left">
+Exploratory observations or a plausible mechanism</td></tr><tr>
+<td style="text-align:left">
+L2</td><td style="text-align:left">
+A discriminating effect against appropriate controls</td></tr><tr>
+<td style="text-align:left">
+L3</td><td style="text-align:left">
+Robustness, ablations and reproducibility</td></tr><tr>
+<td style="text-align:left">
+L4</td><td style="text-align:left">
+Meaningful competitiveness with credible alternatives</td></tr><tr>
+<td style="text-align:left">
+L5</td><td style="text-align:left">
+Demonstrated utility in a consequential external task</td></tr></tbody></table></div>
+<p>
 A result may justify a pivot, a pause or closure at any level. A carefully documented negative result can be publishable without achieving competitiveness.</p><h6 id="concurrency-isolation-and-reproducibility">Concurrency, isolation and reproducibility</h6>
 <p>
 On a single local GPU, the default execution policy is one GPU-intensive job at a time. Multiple cloud-based reasoning or coding tasks may proceed concurrently, provided they do not overwrite the same files or create competing scientific commitments.</p><p>

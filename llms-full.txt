@@ -99,7 +99,13 @@ Rendered public text (figures and interactive behavior may be omitted):
 
  I distinguish three levels of commitment:
 
- | Commitment | Purpose | Resource policy | | --- | --- | --- | | Probe | Establish whether an idea merits further investigation | Bounded, inexpensive and easy to abandon | | Project | Test a specific mechanism against appropriate controls | Defined protocol and time/compute limits | | Program | Pursue a sustained scientific direction | Repeated evidence-based portfolio review |
+  |  Commitment |  Purpose |  Resource policy
+
+  |  Probe |  Establish whether an idea merits further investigation |  Bounded, inexpensive and easy to abandon
+
+  |  Project |  Test a specific mechanism against appropriate controls |  Defined protocol and time/compute limits
+
+  |  Program |  Pursue a sustained scientific direction |  Repeated evidence-based portfolio review
 
  A program may remain exploratory or be paused, even if its repository already exists. The initial proposal is to limit primary experimental work to two programs at a time, with other directions supported by reading, mathematics and occasional bounded probes. This is a planning constraint rather than a permanent scientific priority.
 
@@ -107,7 +113,15 @@ Rendered public text (figures and interactive behavior may be omitted):
 
  The starting configuration for this design is Windows with WSL, Python and uv, PyTorch and CUDA, and an RTX 3080 with 10 GB of VRAM. Local model inference and GPU training may contend for the same memory. Cloud H100 environments have been used for selected work; I do not treat them as continuously reserved capacity. The exact available resources must be measured before each campaign.
 
- | Tier | Workload | Promotion requirement | | --- | --- | --- | | CPU | Analytic checks, unit tests, deterministic simulation and small proxies | Correctness and relevance | | Local GPU | Small neural networks, activation analysis and local inference | Memory and runtime preflight | | Cloud GPU | GPU-specific profiling, larger validation, distributed smoke tests | A documented limitation of local execution or a justified target workload | | Multi-GPU cloud | Competitive benchmarks or larger campaigns | Explicit budget approval and protocol parity |
+  |  Tier |  Workload |  Promotion requirement
+
+  |  CPU |  Analytic checks, unit tests, deterministic simulation and small proxies |  Correctness and relevance
+
+  |  Local GPU |  Small neural networks, activation analysis and local inference |  Memory and runtime preflight
+
+  |  Cloud GPU |  GPU-specific profiling, larger validation, distributed smoke tests |  A documented limitation of local execution or a justified target workload
+
+  |  Multi-GPU cloud |  Competitive benchmarks or larger campaigns |  Explicit budget approval and protocol parity
 
  A CPU proxy cannot establish a speedup on H100 hardware. A small model cannot establish that a method scales. The tiering policy should help reject bad ideas inexpensively while preserving the distinction between proxy evidence and target-domain evidence.
 
@@ -138,7 +152,19 @@ Researcher / principal investigator
 
  The intended separation of responsibilities is:
 
- | System | Canonical responsibility | | --- | --- | | GitHub | Code, executable protocols, configurations and evidence manifests | | Linear | Work commitments, dependencies, status and decisions to execute | | Notion | Scientific synthesis, literature and reusable research instructions | | MLflow (where appropriate) | Run-level metrics and artifact references | | Engineering Log | Engineering architecture, trade-offs and implementation retrospectives | | Pro-Log | Scientific methods, findings, limitations and negative results |
+  |  System |  Canonical responsibility
+
+  |  GitHub |  Code, executable protocols, configurations and evidence manifests
+
+  |  Linear |  Work commitments, dependencies, status and decisions to execute
+
+  |  Notion |  Scientific synthesis, literature and reusable research instructions
+
+  |  MLflow (where appropriate) |  Run-level metrics and artifact references
+
+  |  Engineering Log |  Engineering architecture, trade-offs and implementation retrospectives
+
+  |  Pro-Log |  Scientific methods, findings, limitations and negative results
 
  A proposed lab-ops repository would hold shared policies, skills, schemas and templates. It would not become the owner of individual scientific implementations. These integrations are architectural targets, not a claim that all systems have already been connected to one orchestrator.
 
@@ -150,7 +176,19 @@ Researcher / principal investigator
 
  A result moves through a maturity model, not a rigid waterfall:
 
- | Level | Required evidence | | --- | --- | | L0 | A defined research question | | L1 | Exploratory observations or a plausible mechanism | | L2 | A discriminating effect against appropriate controls | | L3 | Robustness, ablations and reproducibility | | L4 | Meaningful competitiveness with credible alternatives | | L5 | Demonstrated utility in a consequential external task |
+  |  Level |  Required evidence
+
+  |  L0 |  A defined research question
+
+  |  L1 |  Exploratory observations or a plausible mechanism
+
+  |  L2 |  A discriminating effect against appropriate controls
+
+  |  L3 |  Robustness, ablations and reproducibility
+
+  |  L4 |  Meaningful competitiveness with credible alternatives
+
+  |  L5 |  Demonstrated utility in a consequential external task
 
  A result may justify a pivot, a pause or closure at any level. A carefully documented negative result can be publishable without achieving competitiveness.
 
