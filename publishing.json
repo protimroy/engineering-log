@@ -8,7 +8,7 @@
     "https://github.com/protimroy"
   ],
   "article_type": "TechArticle",
-  "analytics": "cloudflare-auto",
+  "analytics": "cloudflare-manual",
   "allow_crawlers": false,
   "full_text": true,
   "related_sites": [
@@ -20,5 +20,6 @@
       "name": "Pro-Log",
       "url": "https://www.protimroy.com/pro-log/"
     }
-  ]
+  ],
+  "analytics_site_token": "0113ffd92a434fc4a0b409ad6364b8b9"
 }
