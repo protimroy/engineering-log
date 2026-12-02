@@ -1,13 +1,17 @@
-# Designing a Compute-Constrained, AI-Assisted Research Lab · Engineering-Log
+# Designing a Compute-Constrained, AI-Assisted Research Lab
 
 Canonical URL: https://www.protimroy.com/engineering-log/ai-assisted-research-lab/
 Author/site attribution: Protim Roy
 
-Part I: research strategy, experimental velocity, compute allocation, and evidence governance for an independent AI research lab.
-
 Rendered public text (figures and interactive behavior may be omitted):
 
-← Engineering thread index (https://www.protimroy.com/engineering-log/engineering-log/ai-assisted-research-lab-thread/)
+#   Designing a Compute-Constrained, AI-Assisted Research Lab 
+
+Part I: research strategy, experimental velocity, compute allocation, and evidence governance for an independent AI research lab.
+
+Contents
+
+ ← Engineering thread index (https://www.protimroy.com/engineering-log/engineering-log/ai-assisted-research-lab-thread/)
 
  Protim Roy · December 1, 2026
 
@@ -197,3 +201,5 @@ decision: pending
 -  Pro-Log (https://www.protimroy.com/engineering-log/pro-log/), scientific research record.
 
  ← Return to the engineering thread (https://www.protimroy.com/engineering-log/engineering-log/ai-assisted-research-lab-thread/)
+
+ Protim Roy (https://www.protimroy.com/) © 2026 · Built with Goku (https://github.com/sea-grass/goku)

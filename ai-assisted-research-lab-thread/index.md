@@ -1,13 +1,17 @@
-# Building an AI-Assisted Research Lab · Engineering-Log
+# Building an AI-Assisted Research Lab
 
 Canonical URL: https://www.protimroy.com/engineering-log/ai-assisted-research-lab-thread/
 Author/site attribution: Protim Roy
 
-An engineering thread on research strategy, infrastructure, agent orchestration, reproducibility, and compute economics.
-
 Rendered public text (figures and interactive behavior may be omitted):
 
-Engineering thread · December 1, 2026
+#   Building an AI-Assisted Research Lab 
+
+An engineering thread on research strategy, infrastructure, agent orchestration, reproducibility, and compute economics.
+
+Contents
+
+ Engineering thread · December 1, 2026
 
  How can an independent researcher build an effective research environment under severe compute, personnel and financial constraints?
 
@@ -30,3 +34,5 @@ Engineering thread · December 1, 2026
  The chapters will be separate pages, each with its own scope, engineering decisions, evidence, and limitations. Planned chapters are not published articles. Proposed infrastructure is distinguished from implemented and tested infrastructure.
 
  Scientific questions and experiment findings belong on Pro-Log (https://www.protimroy.com/engineering-log/pro-log/). This thread documents the engineering of the research process, not a unified scientific theory or a claim of frontier-scale capability.
+
+ Protim Roy (https://www.protimroy.com/) © 2026 · Built with Goku (https://github.com/sea-grass/goku)

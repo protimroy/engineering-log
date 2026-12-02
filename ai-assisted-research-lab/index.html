@@ -1,64 +1,69 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
   <head>
     <meta charset="utf-8">
-    <title>Designing a Compute-Constrained, AI-Assisted Research Lab · Engineering-Log</title>
+    <title>Designing a Compute-Constrained, AI-Assisted Research Lab</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Part I: research strategy, experimental velocity, compute allocation, and evidence governance for an independent AI research lab."><meta property="og:title" content="Designing a Compute-Constrained, AI-Assisted Research Lab"><meta property="og:type" content="article"><meta property="og:description" content="Part I: research strategy, experimental velocity, compute allocation, and evidence governance for an independent AI research lab."><meta name="twitter:description" content="Part I: research strategy, experimental velocity, compute allocation, and evidence governance for an independent AI research lab."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Designing a Compute-Constrained, AI-Assisted Research Lab">
     <link rel="stylesheet" type="text/css" href="/engineering-log/bulma.css" />
     <style>.goku-table-scroll{max-width:100%;overflow-x:auto;margin:1.25rem 0}.goku-table-scroll:focus-visible{outline:2px solid currentColor;outline-offset:2px}.goku-table-scroll>.goku-data-table{display:table;width:100%;max-width:none;border-collapse:collapse;margin:0;color:inherit}.goku-data-table th,.goku-data-table td{border-bottom:1px solid var(--article-line,var(--bulma-border,currentColor));padding:.5rem .65rem;vertical-align:top}.goku-data-table th{font-weight:600}.goku-data-table [style*=right]{font-variant-numeric:tabular-nums;white-space:nowrap}.scientific-figure{margin:1.5rem 0;max-width:100%}.scientific-figure img,.scientific-figure svg,.scientific-figure video{max-width:100%;height:auto}.scientific-figure audio{max-width:100%;width:100%}.scientific-figure figcaption{font-size:.9em;line-height:1.5;margin-top:.5rem}.katex-display{max-width:100%;overflow-x:auto;overflow-y:hidden}</style><link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/styles/github.min.css">
     <link rel="stylesheet" type="text/css" href="/engineering-log/component.css" />
-    <style>
-      :root { color-scheme: light dark; --article-fg: #24272d; --article-muted: #555e6b; --article-line: #d7dce3; --article-panel: #f6f7f9; --article-link: #245b9a; }
-      @media (prefers-color-scheme: dark) { :root { --article-fg: #e7ebf1; --article-muted: #b9c2cf; --article-line: #485363; --article-panel: #242c37; --article-link: #9ac7ff; } }
-      .article-shell { box-sizing: border-box; width: 100%; max-width: 72rem; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; color: var(--article-fg); }
-      .article-topbar { display: flex; justify-content: space-between; align-items: center; gap: 1rem; margin-bottom: 2rem; padding-bottom: .75rem; border-bottom: 1px solid var(--article-line); font-size: .95rem; }
-      .article-topbar a { color: inherit; }
-      .article-header { margin-bottom: 2rem; }
-      .article-title { margin-bottom: 1rem; line-height: 1.1; }
-      .article-dek { max-width: 44rem; margin: 0; color: var(--article-muted); font-size: 1.15rem; }
-      .article-grid { display: grid; grid-template-columns: minmax(0,1fr); gap: 2rem; min-width: 0; }
-      .article-toc { padding: 1rem 1.1rem; border: 1px solid var(--article-line); background: var(--article-panel); }
-      .article-toc:empty { display: none; }
-      .article-toc a { color: var(--article-muted); }
-      .article-content { min-width: 0; width: 100%; max-width: 46rem; }
-      .article-content .content { color: var(--article-fg); font-size: 1rem; line-height: 1.7; overflow-wrap: anywhere; }
-      .article-content .content a { color: var(--article-link); }
-      .article-content .content p, .article-content .content li { color: inherit; }
-      .article-content .content > h6 { margin: 2.4rem 0 .8rem; font-size: .85rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: inherit; }
-      .article-content .content table { display: block; max-width: 100%; overflow-x: auto; }
-      .article-content .content img, .article-content .content svg { max-width: 100%; height: auto; }
-      .article-content .content pre { max-width: 100%; overflow-x: auto; padding: 1rem 1.15rem; border: 1px solid var(--article-line); background: var(--article-panel); color: var(--article-fg); }
-      @media (min-width: 1024px) { .article-grid { grid-template-columns: minmax(0,12rem) minmax(0,1fr); align-items: start; } }
-      @media (max-width: 600px) { .article-shell { padding: 1.5rem 1rem 3rem; } .article-grid { gap: 1rem; } }
-    </style>
+    <style>.navbar-menu { box-shadow: none; }</style>
     <link rel="stylesheet" href="/engineering-log/assets/scientific-publishing-46ef7ac043ef.css">
+    <link rel="stylesheet" href="/engineering-log/assets/site-design-84b5517ca116.css">
   
 <!-- goku-discovery:start -->
 <link rel="canonical" href="https://www.protimroy.com/engineering-log/ai-assisted-research-lab/">
 <meta property="og:url" content="https://www.protimroy.com/engineering-log/ai-assisted-research-lab/">
 <link rel="alternate" type="text/markdown" href="https://www.protimroy.com/engineering-log/ai-assisted-research-lab/index.md" title="Agent-readable article text">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://www.protimroy.com/#person", "name": "Protim Roy", "url": "https://www.protimroy.com/", "sameAs": ["https://github.com/protimroy"]}, {"@type": "WebSite", "@id": "https://www.protimroy.com/engineering-log/#website", "name": "Engineering Log", "url": "https://www.protimroy.com/engineering-log/", "publisher": {"@id": "https://www.protimroy.com/#person"}}, {"@type": "TechArticle", "@id": "https://www.protimroy.com/engineering-log/ai-assisted-research-lab/#page", "url": "https://www.protimroy.com/engineering-log/ai-assisted-research-lab/", "name": "Designing a Compute-Constrained, AI-Assisted Research Lab · Engineering-Log", "isPartOf": {"@id": "https://www.protimroy.com/engineering-log/#website"}, "description": "Part I: research strategy, experimental velocity, compute allocation, and evidence governance for an independent AI research lab.", "headline": "Designing a Compute-Constrained, AI-Assisted Research Lab · Engineering-Log", "author": {"@id": "https://www.protimroy.com/#person"}}]}</script>
+<meta property="og:title" content="Designing a Compute-Constrained, AI-Assisted Research Lab">
+<meta property="og:type" content="article">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://www.protimroy.com/#person", "name": "Protim Roy", "url": "https://www.protimroy.com/", "sameAs": ["https://github.com/protimroy"]}, {"@type": "WebSite", "@id": "https://www.protimroy.com/engineering-log/#website", "name": "Engineering Log", "url": "https://www.protimroy.com/engineering-log/", "publisher": {"@id": "https://www.protimroy.com/#person"}}, {"@type": "TechArticle", "@id": "https://www.protimroy.com/engineering-log/ai-assisted-research-lab/#page", "url": "https://www.protimroy.com/engineering-log/ai-assisted-research-lab/", "name": "Designing a Compute-Constrained, AI-Assisted Research Lab", "isPartOf": {"@id": "https://www.protimroy.com/engineering-log/#website"}, "headline": "Designing a Compute-Constrained, AI-Assisted Research Lab", "author": {"@id": "https://www.protimroy.com/#person"}}]}</script>
 <!-- goku-discovery:end -->
 </head>
-  <body>
-    <div class="article-shell">
-      <nav class="article-topbar" aria-label="Site navigation">
-        <a href="https://www.protimroy.com/">Back home</a>
-        <a href="https://www.protimroy.com/search/">Search</a>
-        <a href="/engineering-log/">Engineering-Log</a>
-      </nav>
-      <header class="article-header">
-        <h1 class="title article-title">Designing a Compute-Constrained, AI-Assisted Research Lab</h1>
-        <p class="article-dek">Part I: research strategy, experimental velocity, compute allocation, and evidence governance for an independent AI research lab.</p>
-      </header>
-      <div class="article-grid">
-        <details class="article-toc" open>
-          <summary>Contents</summary>
-          <div class="toc-inner"><nav class="table-of-contents"><p class="menu-label">Contents</p><ul class="menu-list"><li class="toc-level-6"><a href="#the-engineering-problem">The engineering problem</a></li><li class="toc-level-6"><a href="#what-can-be-borrowed-from-frontier-laboratories">What can be borrowed from frontier laboratories?</a></li><li class="toc-level-6"><a href="#strategy-a-portfolio-of-independent-mechanisms">Strategy: a portfolio of independent mechanisms</a></li><li class="toc-level-6"><a href="#the-compute-envelope">The compute envelope</a></li><li class="toc-level-6"><a href="#the-operating-architecture">The operating architecture</a></li><li class="toc-level-6"><a href="#two-experimental-lanes">Two experimental lanes</a></li><li class="toc-level-6"><a href="#concurrency-isolation-and-reproducibility">Concurrency, isolation and reproducibility</a></li><li class="toc-level-6"><a href="#resource-allocation-and-measurement">Resource allocation and measurement</a></li><li class="toc-level-6"><a href="#research-operating-cadence">Research operating cadence</a></li><li class="toc-level-6"><a href="#implementation-sequence">Implementation sequence</a></li><li class="toc-level-6"><a href="#references-and-further-reading">References and further reading</a></li></ul></nav></div>
-        </details>
-        <script>if (matchMedia('(max-width: 1023px)').matches) document.querySelector('.article-toc').open = false;</script>
-        <main class="article-content"><div class="content" id="content"><p>
+  <body class="site-reference">
+    <section class="section">
+      <div class="container">
+        <nav class="navbar mb-4" role="navigation">
+          <div class="navbar-menu is-active">
+            <div class="navbar-start">
+              <a href="https://www.protimroy.com/" class="navbar-item">Back home</a>
+              <a href="https://www.protimroy.com/search/" class="navbar-item">Search</a>
+            </div>
+            <div class="navbar-end">
+
+            </div>
+          </div>
+        </nav>
+      </div>
+      <div class="container" id="content">
+        <h1 class="title">
+          <span class="icon-text"><svg
+  xmlns="http://www.w3.org/2000/svg"
+  width="24"
+  height="24"
+  viewBox="0 0 24 24"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="2"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+>
+  <path d="M12 20.94c1.5 0 2.75 1.06 4 1.06 3 0 6-8 6-12.22A4.91 4.91 0 0 0 17 5c-2.22 0-4 1.44-5 2-1-.56-2.78-2-5-2a4.9 4.9 0 0 0-5 4.78C2 14 5 22 8 22c1.25 0 2.5-1.06 4-1.06Z" />
+  <path d="M10 2c1 .5 2 2 2 5" />
+</svg>
+
+            <span>Designing a Compute-Constrained, AI-Assisted Research Lab</span></span>
+        </h1>
+        <!-- Page metadata is exposed through discovery and SEO, not a visible debug table. -->
+        
+        <p class="subtitle" style="font-size:95%;" >Part I: research strategy, experimental velocity, compute allocation, and evidence governance for an independent AI research lab.</p>
+        <div class="article-content">
+          <details class="article-toc">
+            <summary>Contents</summary>
+            <div class="toc-inner"><nav class="table-of-contents"><p class="menu-label">Contents</p><ul class="menu-list"><li class="toc-level-6"><a href="#the-engineering-problem">The engineering problem</a></li><li class="toc-level-6"><a href="#what-can-be-borrowed-from-frontier-laboratories">What can be borrowed from frontier laboratories?</a></li><li class="toc-level-6"><a href="#strategy-a-portfolio-of-independent-mechanisms">Strategy: a portfolio of independent mechanisms</a></li><li class="toc-level-6"><a href="#the-compute-envelope">The compute envelope</a></li><li class="toc-level-6"><a href="#the-operating-architecture">The operating architecture</a></li><li class="toc-level-6"><a href="#two-experimental-lanes">Two experimental lanes</a></li><li class="toc-level-6"><a href="#concurrency-isolation-and-reproducibility">Concurrency, isolation and reproducibility</a></li><li class="toc-level-6"><a href="#resource-allocation-and-measurement">Resource allocation and measurement</a></li><li class="toc-level-6"><a href="#research-operating-cadence">Research operating cadence</a></li><li class="toc-level-6"><a href="#implementation-sequence">Implementation sequence</a></li><li class="toc-level-6"><a href="#references-and-further-reading">References and further reading</a></li></ul></nav></div>
+          </details>
+          <section class="content" style="font-size:75%;" >
+            <p>
 <a href="/engineering-log/engineering-log/ai-assisted-research-lab-thread/">← Engineering thread index</a></p><p>
 <strong>Protim Roy · December 1, 2026</strong></p><p>
 <em>Design note. This article documents an operating model and its initial constraints, not a completed implementation or a measured improvement in research productivity.</em></p><h6 id="the-engineering-problem">The engineering problem</h6>
@@ -247,12 +252,17 @@ Anthropic, <a href="https://www.anthropic.com/research/engineering-challenges-in
 <a href="https://github.com/protimroy/agent-dynamics">Agent Dynamics</a>, research and orchestration development repository.</li><li>
 <a href="/engineering-log/pro-log/">Pro-Log</a>, scientific research record.</li></ul>
 <p>
-<a href="/engineering-log/engineering-log/ai-assisted-research-lab-thread/">← Return to the engineering thread</a></p></div></main>
+<a href="/engineering-log/engineering-log/ai-assisted-research-lab-thread/">← Return to the engineering thread</a></p>
+          </section>
+          
+        </div>
+        <footer class="site-footer"><a href="https://www.protimroy.com/">Protim Roy</a> © 2026 · Built with <a href="https://github.com/sea-grass/goku">Goku</a></footer>
       </div>
-      <footer class="site-footer"><a href="https://www.protimroy.com/">Protim Roy</a> © 2026 · Built with <a href="https://github.com/sea-grass/goku">Goku</a></footer>
-    </div>
+    </section>
     <script src="/engineering-log/htmx.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/lib/highlight.min.js"></script><script>document.addEventListener('DOMContentLoaded', function () { if (window.hljs) { window.hljs.highlightAll(); } });</script>
+    <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@observablehq/plot@0.6.17/dist/plot.umd.min.js"></script>
     <script src="/engineering-log/component.js"></script>
   <!-- goku-analytics:start -->
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token":"0113ffd92a434fc4a0b409ad6364b8b9"}'></script><!-- End Cloudflare Web Analytics -->

@@ -4,8 +4,8 @@
 
 ## Public pages
 - [Engineering-Log](https://www.protimroy.com/engineering-log/index.md): Technical reports on engineering systems, architecture and research infrastructure. (canonical: https://www.protimroy.com/engineering-log/)
-- [Building an AI-Assisted Research Lab · Engineering-Log](https://www.protimroy.com/engineering-log/ai-assisted-research-lab-thread/index.md): An engineering thread on research strategy, infrastructure, agent orchestration, reproducibility, and compute economics. (canonical: https://www.protimroy.com/engineering-log/ai-assisted-research-lab-thread/)
-- [Designing a Compute-Constrained, AI-Assisted Research Lab · Engineering-Log](https://www.protimroy.com/engineering-log/ai-assisted-research-lab/index.md): Part I: research strategy, experimental velocity, compute allocation, and evidence governance for an independent AI research lab. (canonical: https://www.protimroy.com/engineering-log/ai-assisted-research-lab/)
+- [Building an AI-Assisted Research Lab](https://www.protimroy.com/engineering-log/ai-assisted-research-lab-thread/index.md): Public page (canonical: https://www.protimroy.com/engineering-log/ai-assisted-research-lab-thread/)
+- [Designing a Compute-Constrained, AI-Assisted Research Lab](https://www.protimroy.com/engineering-log/ai-assisted-research-lab/index.md): Public page (canonical: https://www.protimroy.com/engineering-log/ai-assisted-research-lab/)
 - [Dagster](https://www.protimroy.com/engineering-log/dagster/index.md): Public page (canonical: https://www.protimroy.com/engineering-log/dagster/)
 
 ## Related sites

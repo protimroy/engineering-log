@@ -22,19 +22,19 @@
       "type": "CollectionPage"
     },
     {
-      "title": "Building an AI-Assisted Research Lab · Engineering-Log",
+      "title": "Building an AI-Assisted Research Lab",
       "url": "https://www.protimroy.com/engineering-log/ai-assisted-research-lab-thread/",
       "markdown": "https://www.protimroy.com/engineering-log/ai-assisted-research-lab-thread/index.md",
-      "description": "An engineering thread on research strategy, infrastructure, agent orchestration, reproducibility, and compute economics.",
+      "description": "",
       "published": null,
       "updated": null,
       "type": "CollectionPage"
     },
     {
-      "title": "Designing a Compute-Constrained, AI-Assisted Research Lab · Engineering-Log",
+      "title": "Designing a Compute-Constrained, AI-Assisted Research Lab",
       "url": "https://www.protimroy.com/engineering-log/ai-assisted-research-lab/",
       "markdown": "https://www.protimroy.com/engineering-log/ai-assisted-research-lab/index.md",
-      "description": "Part I: research strategy, experimental velocity, compute allocation, and evidence governance for an independent AI research lab.",
+      "description": "",
       "published": null,
       "updated": null,
       "type": "TechArticle"
