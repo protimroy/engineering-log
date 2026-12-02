@@ -25,3 +25,5 @@ Every page must be usable at 320px and 390px phone widths, 768px tablet and 1440
 ## Visual reference
 
 Use the Engineering Log index and Dagster page as the canonical visual reference; follow `docs/site-design-system.md`. Scientific features are content components, not alternate themes.
+
+Editorial refinements may adjust type hierarchy, leading, whitespace and component styling, but must preserve Bulma's existing light/dark palette, navbar, title mark and page geometry. Use the shared component classes in `docs/site-design-system.md`; no new page-specific themes.
