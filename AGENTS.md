@@ -21,3 +21,7 @@ After every Zig build run `python3 scripts/public-discovery.py` before publishin
 ## Mobile-first acceptance criteria
 
 Every page must be usable at 320px and 390px phone widths, 768px tablet and 1440px desktop, in light and dark modes. Do not conceal document overflow using body overflow-x:hidden. Wide equations, tables and plots may scroll inside clearly bounded local containers. Use legible 16px mobile body text and input controls, touch-friendly navigation, collapsible contents on narrow screens, responsive media and reduced-motion support. Keep the viewport meta tag and allow pinch zoom. Run `python3 scripts/check-mobile.py` against the production build after installing Playwright Chromium; inspect screenshots and console errors in the mobile-audit workflow artifact. No claim of mobile compatibility until browser tests pass; real Safari/iOS testing is additional.
+
+## Visual reference
+
+Use the Engineering Log index and Dagster page as the canonical visual reference; follow `docs/site-design-system.md`. Scientific features are content components, not alternate themes.
