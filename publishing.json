@@ -1,0 +1,24 @@
+{
+  "origin": "https://www.protimroy.com",
+  "prefix": "/engineering-log",
+  "name": "Engineering Log",
+  "description": "Technical reports on engineering systems, architecture and research infrastructure.",
+  "author": "Protim Roy",
+  "author_same_as": [
+    "https://github.com/protimroy"
+  ],
+  "article_type": "TechArticle",
+  "analytics": "cloudflare-auto",
+  "allow_crawlers": false,
+  "full_text": true,
+  "related_sites": [
+    {
+      "name": "Protim Roy",
+      "url": "https://www.protimroy.com/"
+    },
+    {
+      "name": "Pro-Log",
+      "url": "https://www.protimroy.com/pro-log/"
+    }
+  ]
+}
