@@ -1,15 +1,13 @@
-<!-- Static deployment from source 6ddc4e6bc4b6d83b380e01270fe1e0a527ccce83; full Goku rebuild pending. -->
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8">
     <title>Designing a Compute-Constrained, AI-Assisted Research Lab · Engineering-Log</title>
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="description" content="Part I: research strategy, experimental velocity, compute allocation, and evidence governance for an independent AI research lab.">
-    <link rel="canonical" href="https://www.protimroy.com/engineering-log/ai-assisted-research-lab/">
-    <link rel="stylesheet" href="/engineering-log/bulma.css">
-    
-    
+    <meta name="description" content="Part I: research strategy, experimental velocity, compute allocation, and evidence governance for an independent AI research lab."><meta property="og:title" content="Designing a Compute-Constrained, AI-Assisted Research Lab"><meta property="og:type" content="article"><meta property="og:description" content="Part I: research strategy, experimental velocity, compute allocation, and evidence governance for an independent AI research lab."><meta name="twitter:description" content="Part I: research strategy, experimental velocity, compute allocation, and evidence governance for an independent AI research lab."><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Designing a Compute-Constrained, AI-Assisted Research Lab">
+    <link rel="stylesheet" type="text/css" href="/engineering-log/bulma.css" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/styles/github.min.css">
+    <link rel="stylesheet" type="text/css" href="/engineering-log/component.css" />
     <style>
       :root { color-scheme: light dark; --article-fg: #24272d; --article-muted: #555e6b; --article-line: #d7dce3; --article-panel: #f6f7f9; --article-link: #245b9a; }
       @media (prefers-color-scheme: dark) { :root { --article-fg: #e7ebf1; --article-muted: #b9c2cf; --article-line: #485363; --article-panel: #242c37; --article-link: #9ac7ff; } }
@@ -34,7 +32,15 @@
       @media (min-width: 1024px) { .article-grid { grid-template-columns: minmax(0,12rem) minmax(0,1fr); align-items: start; } }
       @media (max-width: 600px) { .article-shell { padding: 1.5rem 1rem 3rem; } .article-grid { gap: 1rem; } }
     </style>
-  </head>
+    <link rel="stylesheet" href="/engineering-log/assets/scientific-publishing-246c9300836e.css">
+  
+<!-- goku-discovery:start -->
+<link rel="canonical" href="https://www.protimroy.com/engineering-log/ai-assisted-research-lab/">
+<meta property="og:url" content="https://www.protimroy.com/engineering-log/ai-assisted-research-lab/">
+<link rel="alternate" type="text/markdown" href="https://www.protimroy.com/engineering-log/ai-assisted-research-lab/index.md" title="Agent-readable article text">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Person", "@id": "https://www.protimroy.com/#person", "name": "Protim Roy", "url": "https://www.protimroy.com/", "sameAs": ["https://github.com/protimroy"]}, {"@type": "WebSite", "@id": "https://www.protimroy.com/engineering-log/#website", "name": "Engineering Log", "url": "https://www.protimroy.com/engineering-log/", "publisher": {"@id": "https://www.protimroy.com/#person"}}, {"@type": "TechArticle", "@id": "https://www.protimroy.com/engineering-log/ai-assisted-research-lab/#page", "url": "https://www.protimroy.com/engineering-log/ai-assisted-research-lab/", "name": "Designing a Compute-Constrained, AI-Assisted Research Lab · Engineering-Log", "isPartOf": {"@id": "https://www.protimroy.com/engineering-log/#website"}, "description": "Part I: research strategy, experimental velocity, compute allocation, and evidence governance for an independent AI research lab.", "headline": "Designing a Compute-Constrained, AI-Assisted Research Lab · Engineering-Log", "author": {"@id": "https://www.protimroy.com/#person"}}]}</script>
+<!-- goku-discovery:end -->
+</head>
   <body>
     <div class="article-shell">
       <nav class="article-topbar" aria-label="Site navigation">
@@ -46,32 +52,41 @@
         <p class="article-dek">Part I: research strategy, experimental velocity, compute allocation, and evidence governance for an independent AI research lab.</p>
       </header>
       <div class="article-grid">
-        <aside class="article-toc" aria-label="Table of contents"><ul><li><a href="#the-engineering-problem">The engineering problem</a></li><li><a href="#what-can-be-borrowed-from-frontier-laboratories">What can be borrowed from frontier laboratories?</a></li><li><a href="#strategy-a-portfolio-of-independent-mechanisms">Strategy: a portfolio of independent mechanisms</a></li><li><a href="#the-compute-envelope">The compute envelope</a></li><li><a href="#the-operating-architecture">The operating architecture</a></li><li><a href="#two-experimental-lanes">Two experimental lanes</a></li><li><a href="#concurrency-isolation-and-reproducibility">Concurrency, isolation and reproducibility</a></li><li><a href="#resource-allocation-and-measurement">Resource allocation and measurement</a></li><li><a href="#research-operating-cadence">Research operating cadence</a></li><li><a href="#implementation-sequence">Implementation sequence</a></li><li><a href="#references-and-further-reading">References and further reading</a></li></ul></aside>
-        <main class="article-content"><div class="content"><p><a href="/engineering-log/ai-assisted-research-lab-thread/">← Engineering thread index</a></p>
-<p><strong>Protim Roy · December 1, 2026</strong></p>
-<p><em>Design note. This article documents an operating model and its initial constraints, not a completed implementation or a measured improvement in research productivity.</em></p>
-<h6 id="the-engineering-problem">The engineering problem</h6>
-<p>Scientific research and research engineering are closely coupled. A better experimental environment reduces the cost of asking questions, testing mechanisms, inspecting failures and reproducing results. Infrastructure is useful only when it makes these activities more effective.</p>
-<p>For an independent researcher, the limiting resources are not merely GPU cycles. They also include attention, elapsed time, implementation effort and the ability to evaluate the results produced by multiple agents. A research portfolio can accumulate more ideas and experiments than one person can critically assess.</p>
-<p>I want to design an environment that supports several independent research directions without making the management of those directions a research project of its own.</p>
-<p>The objective is to improve the rate at which reliable evidence changes scientific decisions, subject to constraints on compute, money and researcher attention. The objective is not to maximize the number of experiments, repositories or publications.</p>
-<h6 id="what-can-be-borrowed-from-frontier-laboratories">What can be borrowed from frontier laboratories?</h6>
-<p>OpenAI's <a href="https://openai.com/index/infrastructure-for-deep-learning/">Infrastructure for Deep Learning</a> (2016) describes a transition from inexpensive, flexible experiments to deliberate management of costly distributed runs. Anthropic's <a href="https://www.anthropic.com/research/engineering-challenges-interpretability">Engineering Challenges of Scaling Interpretability</a> (2024) describes how engineering problems such as shuffling large activation datasets emerged as interpretability experiments became larger. Both accounts illustrate the value of infrastructure that evolves with empirical demands.</p>
-<p>These are public examples of research-engineering practice, not descriptions of the labs' full internal governance. The transferable principle is to keep discovery inexpensive, then invest in reliability and scaling when there is a concrete reason to do so. The operating model below is my proposed adaptation.</p>
-<h6 id="strategy-a-portfolio-of-independent-mechanisms">Strategy: a portfolio of independent mechanisms</h6>
-<p>The current research directions include Function Space Programming, correlative learning, looped Transformers, neural memory and Agent Dynamics. The Noise and nanoGPT speedruns offer external benchmarks. Architectural intelligence from Farout LLMs and the adaptive persistent AI literature provides a way to monitor emerging work.</p>
-<p>Shared infrastructure is appropriate; merging scientific hypotheses is not. Each program needs its own research question, baselines, assumptions, failure criteria and evidence.</p>
-<p>I distinguish three levels of commitment:</p>
-<div role="region" aria-label="Data table" tabindex="0" style="max-width:100%;overflow-x:auto"><table class="table is-striped is-fullwidth"><thead><tr><th scope="col">Commitment</th><th scope="col">Purpose</th><th scope="col">Resource policy</th></tr></thead><tbody><tr><th scope="row">Probe</th><td>Establish whether an idea merits further investigation</td><td>Bounded, inexpensive and easy to abandon</td></tr><tr><th scope="row">Project</th><td>Test a specific mechanism against appropriate controls</td><td>Defined protocol and time/compute limits</td></tr><tr><th scope="row">Program</th><td>Pursue a sustained scientific direction</td><td>Repeated evidence-based portfolio review</td></tr></tbody></table></div>
-<p>A program may remain exploratory or be paused, even if its repository already exists. The initial proposal is to limit primary experimental work to two programs at a time, with other directions supported by reading, mathematics and occasional bounded probes. This is a planning constraint rather than a permanent scientific priority.</p>
-<h6 id="the-compute-envelope">The compute envelope</h6>
-<p>The starting configuration for this design is Windows with WSL, Python and uv, PyTorch and CUDA, and an RTX 3080 with 10 GB of VRAM. Local model inference and GPU training may contend for the same memory. Cloud H100 environments have been used for selected work; I do not treat them as continuously reserved capacity. The exact available resources must be measured before each campaign.</p>
-<div role="region" aria-label="Data table" tabindex="0" style="max-width:100%;overflow-x:auto"><table class="table is-striped is-fullwidth"><thead><tr><th scope="col">Tier</th><th scope="col">Workload</th><th scope="col">Promotion requirement</th></tr></thead><tbody><tr><th scope="row">CPU</th><td>Analytic checks, unit tests, deterministic simulation and small proxies</td><td>Correctness and relevance</td></tr><tr><th scope="row">Local GPU</th><td>Small neural networks, activation analysis and local inference</td><td>Memory and runtime preflight</td></tr><tr><th scope="row">Cloud GPU</th><td>GPU-specific profiling, larger validation, distributed smoke tests</td><td>A documented limitation of local execution or a justified target workload</td></tr><tr><th scope="row">Multi-GPU cloud</th><td>Competitive benchmarks or larger campaigns</td><td>Explicit budget approval and protocol parity</td></tr></tbody></table></div>
-<p>A CPU proxy cannot establish a speedup on H100 hardware. A small model cannot establish that a method scales. The tiering policy should help reject bad ideas inexpensively while preserving the distinction between proxy evidence and target-domain evidence.</p>
-<p>Local environments should be reused when their versions are compatible. Dependency installation, model downloads and cloud provisioning should not be repeated without a concrete reason.</p>
-<h6 id="the-operating-architecture">The operating architecture</h6>
-<p>The proposed system separates the control plane, execution plane and evidence plane.</p>
-<pre><code class="language-text">Researcher / principal investigator
+        <aside class="article-toc" aria-label="Table of contents"><nav class="table-of-contents"><p class="menu-label">Contents</p><ul class="menu-list"><li class="toc-level-6"><a href="#the-engineering-problem">The engineering problem</a></li><li class="toc-level-6"><a href="#what-can-be-borrowed-from-frontier-laboratories">What can be borrowed from frontier laboratories?</a></li><li class="toc-level-6"><a href="#strategy-a-portfolio-of-independent-mechanisms">Strategy: a portfolio of independent mechanisms</a></li><li class="toc-level-6"><a href="#the-compute-envelope">The compute envelope</a></li><li class="toc-level-6"><a href="#the-operating-architecture">The operating architecture</a></li><li class="toc-level-6"><a href="#two-experimental-lanes">Two experimental lanes</a></li><li class="toc-level-6"><a href="#concurrency-isolation-and-reproducibility">Concurrency, isolation and reproducibility</a></li><li class="toc-level-6"><a href="#resource-allocation-and-measurement">Resource allocation and measurement</a></li><li class="toc-level-6"><a href="#research-operating-cadence">Research operating cadence</a></li><li class="toc-level-6"><a href="#implementation-sequence">Implementation sequence</a></li><li class="toc-level-6"><a href="#references-and-further-reading">References and further reading</a></li></ul></nav></aside>
+        <main class="article-content"><div class="content" id="content"><p>
+<a href="/engineering-log/engineering-log/ai-assisted-research-lab-thread/">← Engineering thread index</a></p><p>
+<strong>Protim Roy · December 1, 2026</strong></p><p>
+<em>Design note. This article documents an operating model and its initial constraints, not a completed implementation or a measured improvement in research productivity.</em></p><h6 id="the-engineering-problem">The engineering problem</h6>
+<p>
+Scientific research and research engineering are closely coupled. A better experimental environment reduces the cost of asking questions, testing mechanisms, inspecting failures and reproducing results. Infrastructure is useful only when it makes these activities more effective.</p><p>
+For an independent researcher, the limiting resources are not merely GPU cycles. They also include attention, elapsed time, implementation effort and the ability to evaluate the results produced by multiple agents. A research portfolio can accumulate more ideas and experiments than one person can critically assess.</p><p>
+I want to design an environment that supports several independent research directions without making the management of those directions a research project of its own.</p><p>
+The objective is to improve the rate at which reliable evidence changes scientific decisions, subject to constraints on compute, money and researcher attention. The objective is not to maximize the number of experiments, repositories or publications.</p><h6 id="what-can-be-borrowed-from-frontier-laboratories">What can be borrowed from frontier laboratories?</h6>
+<p>
+OpenAI's <a href="https://openai.com/index/infrastructure-for-deep-learning/">Infrastructure for Deep Learning</a> (2016) describes a transition from inexpensive, flexible experiments to deliberate management of costly distributed runs. Anthropic's <a href="https://www.anthropic.com/research/engineering-challenges-interpretability">Engineering Challenges of Scaling Interpretability</a> (2024) describes how engineering problems such as shuffling large activation datasets emerged as interpretability experiments became larger. Both accounts illustrate the value of infrastructure that evolves with empirical demands.</p><p>
+These are public examples of research-engineering practice, not descriptions of the labs' full internal governance. The transferable principle is to keep discovery inexpensive, then invest in reliability and scaling when there is a concrete reason to do so. The operating model below is my proposed adaptation.</p><h6 id="strategy-a-portfolio-of-independent-mechanisms">Strategy: a portfolio of independent mechanisms</h6>
+<p>
+The current research directions include Function Space Programming, correlative learning, looped Transformers, neural memory and Agent Dynamics. The Noise and nanoGPT speedruns offer external benchmarks. Architectural intelligence from Farout LLMs and the adaptive persistent AI literature provides a way to monitor emerging work.</p><p>
+Shared infrastructure is appropriate; merging scientific hypotheses is not. Each program needs its own research question, baselines, assumptions, failure criteria and evidence.</p><p>
+I distinguish three levels of commitment:</p><p>
+| Commitment | Purpose | Resource policy |
+| --- | --- | --- |
+| Probe | Establish whether an idea merits further investigation | Bounded, inexpensive and easy to abandon |
+| Project | Test a specific mechanism against appropriate controls | Defined protocol and time/compute limits |
+| Program | Pursue a sustained scientific direction | Repeated evidence-based portfolio review |</p><p>
+A program may remain exploratory or be paused, even if its repository already exists. The initial proposal is to limit primary experimental work to two programs at a time, with other directions supported by reading, mathematics and occasional bounded probes. This is a planning constraint rather than a permanent scientific priority.</p><h6 id="the-compute-envelope">The compute envelope</h6>
+<p>
+The starting configuration for this design is Windows with WSL, Python and uv, PyTorch and CUDA, and an RTX 3080 with 10 GB of VRAM. Local model inference and GPU training may contend for the same memory. Cloud H100 environments have been used for selected work; I do not treat them as continuously reserved capacity. The exact available resources must be measured before each campaign.</p><p>
+| Tier | Workload | Promotion requirement |
+| --- | --- | --- |
+| CPU | Analytic checks, unit tests, deterministic simulation and small proxies | Correctness and relevance |
+| Local GPU | Small neural networks, activation analysis and local inference | Memory and runtime preflight |
+| Cloud GPU | GPU-specific profiling, larger validation, distributed smoke tests | A documented limitation of local execution or a justified target workload |
+| Multi-GPU cloud | Competitive benchmarks or larger campaigns | Explicit budget approval and protocol parity |</p><p>
+A CPU proxy cannot establish a speedup on H100 hardware. A small model cannot establish that a method scales. The tiering policy should help reject bad ideas inexpensively while preserving the distinction between proxy evidence and target-domain evidence.</p><p>
+Local environments should be reused when their versions are compatible. Dependency installation, model downloads and cloud provisioning should not be repeated without a concrete reason.</p><h6 id="the-operating-architecture">The operating architecture</h6>
+<p>
+The proposed system separates the control plane, execution plane and evidence plane.</p><pre><code class="language-text">Researcher / principal investigator
            |
   research coordination and review
            |
@@ -84,61 +99,88 @@
       \         |         /
       versioned evidence record
            |
-    scientific decision</code></pre>
-<p>The researcher owns scientific direction, budget approval and interpretation. AI assistants can coordinate tasks, propose experiments, inspect literature, implement code and critique results. Deterministic workers execute the approved specification. An agent's assertion of success is not an execution artifact.</p>
-<p>The existing <a href="https://github.com/protimroy/agent-dynamics">Agent Dynamics repository</a> is a starting point for orchestration experiments. Operational orchestration must remain distinct from the scientific study of agent dynamics. Reuse of a validated runner is preferable to constructing a second competing orchestrator.</p>
-<p>The intended separation of responsibilities is:</p>
-<div role="region" aria-label="Data table" tabindex="0" style="max-width:100%;overflow-x:auto"><table class="table is-striped is-fullwidth"><thead><tr><th scope="col">System</th><th scope="col">Canonical responsibility</th></tr></thead><tbody><tr><th scope="row">GitHub</th><td>Code, executable protocols, configurations and evidence manifests</td></tr><tr><th scope="row">Linear</th><td>Work commitments, dependencies, status and decisions to execute</td></tr><tr><th scope="row">Notion</th><td>Scientific synthesis, literature and reusable research instructions</td></tr><tr><th scope="row">MLflow (where appropriate)</th><td>Run-level metrics and artifact references</td></tr><tr><th scope="row">Engineering Log</th><td>Engineering architecture, trade-offs and implementation retrospectives</td></tr><tr><th scope="row">Pro-Log</th><td>Scientific methods, findings, limitations and negative results</td></tr></tbody></table></div>
-<p>A proposed lab-ops repository would hold shared policies, skills, schemas and templates. It would not become the owner of individual scientific implementations. These integrations are architectural targets, not a claim that all systems have already been connected to one orchestrator.</p>
-<h6 id="two-experimental-lanes">Two experimental lanes</h6>
-<p>The early discovery process should be lightweight. A pilot can use a single seed, a toy problem and an inexpensive control to determine whether a mechanism deserves investigation. Record its question, code revision, input data, resource ceiling, observed results and limitations. Treat changes made after observing results as exploratory.</p>
-<p>A confirmatory experiment carries stronger obligations. Its protocol fixes the relevant comparison, evaluation split, metrics, stopping rules, acceptance criteria and resource limits before execution. Replicate with an appropriate seed design, estimate uncertainty, investigate leakage, and match budgets when the intended claim requires it. If a protocol changes, record an amendment; do not silently reinterpret exploration as confirmation.</p>
-<p>A result moves through a maturity model, not a rigid waterfall:</p>
-<div role="region" aria-label="Data table" tabindex="0" style="max-width:100%;overflow-x:auto"><table class="table is-striped is-fullwidth"><thead><tr><th scope="col">Level</th><th scope="col">Required evidence</th></tr></thead><tbody><tr><th scope="row">L0</th><td>A defined research question</td></tr><tr><th scope="row">L1</th><td>Exploratory observations or a plausible mechanism</td></tr><tr><th scope="row">L2</th><td>A discriminating effect against appropriate controls</td></tr><tr><th scope="row">L3</th><td>Robustness, ablations and reproducibility</td></tr><tr><th scope="row">L4</th><td>Meaningful competitiveness with credible alternatives</td></tr><tr><th scope="row">L5</th><td>Demonstrated utility in a consequential external task</td></tr></tbody></table></div>
-<p>A result may justify a pivot, a pause or closure at any level. A carefully documented negative result can be publishable without achieving competitiveness.</p>
-<h6 id="concurrency-isolation-and-reproducibility">Concurrency, isolation and reproducibility</h6>
-<p>On a single local GPU, the default execution policy is one GPU-intensive job at a time. Multiple cloud-based reasoning or coding tasks may proceed concurrently, provided they do not overwrite the same files or create competing scientific commitments.</p>
-<p>Each delegated execution should identify a pinned code revision, specification digest, unique run identifier, isolated workspace, resource allowance, output directory and terminal condition. GPU reservations must be exclusive by default; a recovery procedure must reconcile interrupted jobs and stale reservations before allowing a retry.</p>
-<p>A minimal evidence manifest might look like this:</p>
-<pre><code class="language-yaml">schema_version: 1
+    scientific decision
+</code></pre><p>
+The researcher owns scientific direction, budget approval and interpretation. AI assistants can coordinate tasks, propose experiments, inspect literature, implement code and critique results. Deterministic workers execute the approved specification. An agent's assertion of success is not an execution artifact.</p><p>
+The existing <a href="https://github.com/protimroy/agent-dynamics">Agent Dynamics repository</a> is a starting point for orchestration experiments. Operational orchestration must remain distinct from the scientific study of agent dynamics. Reuse of a validated runner is preferable to constructing a second competing orchestrator.</p><p>
+The intended separation of responsibilities is:</p><p>
+| System | Canonical responsibility |
+| --- | --- |
+| GitHub | Code, executable protocols, configurations and evidence manifests |
+| Linear | Work commitments, dependencies, status and decisions to execute |
+| Notion | Scientific synthesis, literature and reusable research instructions |
+| MLflow (where appropriate) | Run-level metrics and artifact references |
+| Engineering Log | Engineering architecture, trade-offs and implementation retrospectives |
+| Pro-Log | Scientific methods, findings, limitations and negative results |</p><p>
+A proposed lab-ops repository would hold shared policies, skills, schemas and templates. It would not become the owner of individual scientific implementations. These integrations are architectural targets, not a claim that all systems have already been connected to one orchestrator.</p><h6 id="two-experimental-lanes">Two experimental lanes</h6>
+<p>
+The early discovery process should be lightweight. A pilot can use a single seed, a toy problem and an inexpensive control to determine whether a mechanism deserves investigation. Record its question, code revision, input data, resource ceiling, observed results and limitations. Treat changes made after observing results as exploratory.</p><p>
+A confirmatory experiment carries stronger obligations. Its protocol fixes the relevant comparison, evaluation split, metrics, stopping rules, acceptance criteria and resource limits before execution. Replicate with an appropriate seed design, estimate uncertainty, investigate leakage, and match budgets when the intended claim requires it. If a protocol changes, record an amendment; do not silently reinterpret exploration as confirmation.</p><p>
+A result moves through a maturity model, not a rigid waterfall:</p><p>
+| Level | Required evidence |
+| --- | --- |
+| L0 | A defined research question |
+| L1 | Exploratory observations or a plausible mechanism |
+| L2 | A discriminating effect against appropriate controls |
+| L3 | Robustness, ablations and reproducibility |
+| L4 | Meaningful competitiveness with credible alternatives |
+| L5 | Demonstrated utility in a consequential external task |</p><p>
+A result may justify a pivot, a pause or closure at any level. A carefully documented negative result can be publishable without achieving competitiveness.</p><h6 id="concurrency-isolation-and-reproducibility">Concurrency, isolation and reproducibility</h6>
+<p>
+On a single local GPU, the default execution policy is one GPU-intensive job at a time. Multiple cloud-based reasoning or coding tasks may proceed concurrently, provided they do not overwrite the same files or create competing scientific commitments.</p><p>
+Each delegated execution should identify a pinned code revision, specification digest, unique run identifier, isolated workspace, resource allowance, output directory and terminal condition. GPU reservations must be exclusive by default; a recovery procedure must reconcile interrupted jobs and stale reservations before allowing a retry.</p><p>
+A minimal evidence manifest might look like this:</p><pre><code class="language-yaml">schema_version: 1
 program_id: example-program
 experiment_id: R01
 lane: exploratory
-protocol_sha256: &quot;&lt;digest&gt;&quot;
-code_commit: &quot;&lt;commit&gt;&quot;
-run_id: &quot;&lt;unique-run-id&gt;&quot;
-environment: &quot;&lt;environment-fingerprint&gt;&quot;
-dataset: &quot;&lt;version-and-split&gt;&quot;
+protocol_sha256: "&lt;digest&gt;"
+code_commit: "&lt;commit&gt;"
+run_id: "&lt;unique-run-id&gt;"
+environment: "&lt;environment-fingerprint&gt;"
+dataset: "&lt;version-and-split&gt;"
 seed: 42
 resource_cap:
   gpu_minutes: 15
   cloud_spend_usd: 0
 artifacts:
   - path: metrics.json
-    sha256: &quot;&lt;digest&gt;&quot;
-decision: pending</code></pre>
-<p>This is an illustrative schema, not an existing validated format. A real manifest must contain actual identifiers, hashes, measured consumption and artifact paths. The scheduler should not infer completion from a process exit code alone: verify the expected outputs and associate them with the approved protocol.</p>
-<p>An AI critic can help find missing controls or faulty reasoning, but another model's review is not independent empirical replication. Scientific claims must ultimately depend on the evidence.</p>
-<h6 id="resource-allocation-and-measurement">Resource allocation and measurement</h6>
-<p>At portfolio level, I propose a work-in-progress limit, a fixed cloud spending ceiling chosen by the researcher, and a reserve for target-hardware validation. An expensive run should be justified by the decision it can change, not just its potential to produce a positive result.</p>
-<p>There is no directly observed scalar measure of scientific information gain in this lab. Instead, practical proxies include:</p>
-<ul><li>Question-to-evidence latency, including implementation and review.</li><li>Research questions resolved with explicit evidence and decision criteria.</li><li>GPU-hours, cost and researcher-hours per resolved question.</li><li>Replay and artifact-validation success rates.</li><li>Agent rework, invalid runs and queue contention.</li><li>Confirmed improvements and externally verifiable results.</li></ul>
-<p>These metrics should initially establish baselines, not become quotas. High GPU utilization is not necessarily valuable if the jobs do not discriminate between competing hypotheses. Likewise, a negative result that rules out a mechanism may be an excellent use of compute.</p>
-<h6 id="research-operating-cadence">Research operating cadence</h6>
-<p>A lightweight weekly portfolio review selects the next decision-critical questions, records resource use, and revisits work that should be paused or stopped. Daily or session-level activity remains flexible: exploratory probes, implementation, analysis and critique can interleave.</p>
-<p>The Research Program Bootstrap skill captures a reusable setup workflow across GitHub, Linear, Notion and publication records. Its next revision should distinguish probes from programs and avoid requiring heavyweight governance before low-cost exploratory work. This is a planned refinement, not a claim that the revised skill has already been validated.</p>
-<h6 id="implementation-sequence">Implementation sequence</h6>
-<p>The first implementation should be small: inventory resources, register active research commitments, establish protocol and evidence conventions, and connect them to the existing runner. The next milestone is an end-to-end probe with an intentionally interrupted execution, verified recovery, a reproducible evidence record and a documented scientific decision.</p>
-<p>Only after that milestone should shared scheduling, additional tooling or larger cloud campaigns be considered. The important engineering question is whether the new infrastructure reduces the total cost of reliable discovery.</p>
-<p>This article does not establish that it does. There is not yet a measured before-and-after study of the lab's throughput, resource consumption or reproducibility. Subsequent chapters will distinguish tested capabilities from planned components and report observed bottlenecks rather than assume improvements.</p>
-<h6 id="references-and-further-reading">References and further reading</h6>
-<ul><li>OpenAI, <a href="https://openai.com/index/infrastructure-for-deep-learning/">Infrastructure for Deep Learning</a>, August 29, 2016.</li><li>Anthropic, <a href="https://www.anthropic.com/research/engineering-challenges-interpretability">The Engineering Challenges of Scaling Interpretability</a>, June 13, 2024.</li><li><a href="https://github.com/protimroy/agent-dynamics">Agent Dynamics</a>, research and orchestration development repository.</li><li><a href="/pro-log/">Pro-Log</a>, scientific research record.</li></ul>
-<p><a href="/engineering-log/ai-assisted-research-lab-thread/">← Return to the engineering thread</a></p></div></main>
+    sha256: "&lt;digest&gt;"
+decision: pending
+</code></pre><p>
+This is an illustrative schema, not an existing validated format. A real manifest must contain actual identifiers, hashes, measured consumption and artifact paths. The scheduler should not infer completion from a process exit code alone: verify the expected outputs and associate them with the approved protocol.</p><p>
+An AI critic can help find missing controls or faulty reasoning, but another model's review is not independent empirical replication. Scientific claims must ultimately depend on the evidence.</p><h6 id="resource-allocation-and-measurement">Resource allocation and measurement</h6>
+<p>
+At portfolio level, I propose a work-in-progress limit, a fixed cloud spending ceiling chosen by the researcher, and a reserve for target-hardware validation. An expensive run should be justified by the decision it can change, not just its potential to produce a positive result.</p><p>
+There is no directly observed scalar measure of scientific information gain in this lab. Instead, practical proxies include:</p><ul>
+<li>
+Question-to-evidence latency, including implementation and review.</li><li>
+Research questions resolved with explicit evidence and decision criteria.</li><li>
+GPU-hours, cost and researcher-hours per resolved question.</li><li>
+Replay and artifact-validation success rates.</li><li>
+Agent rework, invalid runs and queue contention.</li><li>
+Confirmed improvements and externally verifiable results.</li></ul>
+<p>
+These metrics should initially establish baselines, not become quotas. High GPU utilization is not necessarily valuable if the jobs do not discriminate between competing hypotheses. Likewise, a negative result that rules out a mechanism may be an excellent use of compute.</p><h6 id="research-operating-cadence">Research operating cadence</h6>
+<p>
+A lightweight weekly portfolio review selects the next decision-critical questions, records resource use, and revisits work that should be paused or stopped. Daily or session-level activity remains flexible: exploratory probes, implementation, analysis and critique can interleave.</p><p>
+The Research Program Bootstrap skill captures a reusable setup workflow across GitHub, Linear, Notion and publication records. Its next revision should distinguish probes from programs and avoid requiring heavyweight governance before low-cost exploratory work. This is a planned refinement, not a claim that the revised skill has already been validated.</p><h6 id="implementation-sequence">Implementation sequence</h6>
+<p>
+The first implementation should be small: inventory resources, register active research commitments, establish protocol and evidence conventions, and connect them to the existing runner. The next milestone is an end-to-end probe with an intentionally interrupted execution, verified recovery, a reproducible evidence record and a documented scientific decision.</p><p>
+Only after that milestone should shared scheduling, additional tooling or larger cloud campaigns be considered. The important engineering question is whether the new infrastructure reduces the total cost of reliable discovery.</p><p>
+This article does not establish that it does. There is not yet a measured before-and-after study of the lab's throughput, resource consumption or reproducibility. Subsequent chapters will distinguish tested capabilities from planned components and report observed bottlenecks rather than assume improvements.</p><h6 id="references-and-further-reading">References and further reading</h6>
+<ul>
+<li>
+OpenAI, <a href="https://openai.com/index/infrastructure-for-deep-learning/">Infrastructure for Deep Learning</a>, August 29, 2016.</li><li>
+Anthropic, <a href="https://www.anthropic.com/research/engineering-challenges-interpretability">The Engineering Challenges of Scaling Interpretability</a>, June 13, 2024.</li><li>
+<a href="https://github.com/protimroy/agent-dynamics">Agent Dynamics</a>, research and orchestration development repository.</li><li>
+<a href="/engineering-log/pro-log/">Pro-Log</a>, scientific research record.</li></ul>
+<p>
+<a href="/engineering-log/engineering-log/ai-assisted-research-lab-thread/">← Return to the engineering thread</a></p></div></main>
       </div>
       <footer class="site-footer"><a href="https://www.protimroy.com/">Protim Roy</a> © 2026 · Built with <a href="https://github.com/sea-grass/goku">Goku</a></footer>
     </div>
-    
-    
-    
+    <script src="/engineering-log/htmx.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/lib/highlight.min.js"></script><script>document.addEventListener('DOMContentLoaded', function () { if (window.hljs) { window.hljs.highlightAll(); } });</script>
+    <script src="/engineering-log/component.js"></script>
   </body>
 </html>

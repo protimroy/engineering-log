@@ -1,0 +1,52 @@
+{
+  "schema_version": 1,
+  "site": "Engineering Log",
+  "url": "https://www.protimroy.com/engineering-log/",
+  "author": {
+    "@type": "Person",
+    "@id": "https://www.protimroy.com/#person",
+    "name": "Protim Roy",
+    "url": "https://www.protimroy.com/",
+    "sameAs": [
+      "https://github.com/protimroy"
+    ]
+  },
+  "pages": [
+    {
+      "title": "Engineering-Log",
+      "url": "https://www.protimroy.com/engineering-log/",
+      "markdown": "https://www.protimroy.com/engineering-log/index.md",
+      "description": "Technical reports on engineering systems, architecture and research infrastructure.",
+      "published": null,
+      "updated": null,
+      "type": "CollectionPage"
+    },
+    {
+      "title": "Building an AI-Assisted Research Lab · Engineering-Log",
+      "url": "https://www.protimroy.com/engineering-log/ai-assisted-research-lab-thread/",
+      "markdown": "https://www.protimroy.com/engineering-log/ai-assisted-research-lab-thread/index.md",
+      "description": "An engineering thread on research strategy, infrastructure, agent orchestration, reproducibility, and compute economics.",
+      "published": null,
+      "updated": null,
+      "type": "CollectionPage"
+    },
+    {
+      "title": "Designing a Compute-Constrained, AI-Assisted Research Lab · Engineering-Log",
+      "url": "https://www.protimroy.com/engineering-log/ai-assisted-research-lab/",
+      "markdown": "https://www.protimroy.com/engineering-log/ai-assisted-research-lab/index.md",
+      "description": "Part I: research strategy, experimental velocity, compute allocation, and evidence governance for an independent AI research lab.",
+      "published": null,
+      "updated": null,
+      "type": "TechArticle"
+    },
+    {
+      "title": "Dagster",
+      "url": "https://www.protimroy.com/engineering-log/dagster/",
+      "markdown": "https://www.protimroy.com/engineering-log/dagster/index.md",
+      "description": "",
+      "published": null,
+      "updated": null,
+      "type": "TechArticle"
+    }
+  ]
+}
