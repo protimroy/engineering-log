@@ -46,7 +46,11 @@
         <p class="article-dek">{{description}}</p>
       </header>
       <div class="article-grid">
-        <aside class="article-toc" aria-label="Table of contents">{{& toc}}</aside>
+        <details class="article-toc" open>
+          <summary>Contents</summary>
+          <div class="toc-inner">{{& toc}}</div>
+        </details>
+        <script>if (matchMedia('(max-width: 1023px)').matches) document.querySelector('.article-toc').open = false;</script>
         <main class="article-content"><div class="content" id="content">{{& content}}</div></main>
       </div>
       <footer class="site-footer"><a href="https://www.protimroy.com/">Protim Roy</a> © 2026 · Built with <a href="https://github.com/sea-grass/goku">Goku</a></footer>
