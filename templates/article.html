@@ -33,13 +33,13 @@
         </h1>
         <!-- Page metadata is exposed through discovery and SEO, not a visible debug table. -->
         
-        <p class="subtitle" >{{ description }}</p>
+        <p class="subtitle" style="font-size:95%;" >{{ description }}</p>
         <div class="article-content">
-          <details class="article-toc">
+          <details class="article-toc" open>
             <summary>Contents</summary>
             <div class="toc-inner">{{& toc}}</div>
           </details>
-          <section class="content" >
+          <section class="content" style="font-size:75%;" >
             {{& content}}
           </section>
           {{& page.nav}}
@@ -47,6 +47,43 @@
         <footer class="site-footer"><a href="https://www.protimroy.com/">Protim Roy</a> © 2026 · Built with <a href="https://github.com/sea-grass/goku">Goku</a></footer>
       </div>
     </section>
+    <script>
+      (() => {
+        const toc = document.querySelector('.article-toc');
+        if (!toc) return;
+        const links = [...toc.querySelectorAll('.table-of-contents a[href^="#"]')];
+        const headings = links.map(link => {
+          try { return document.getElementById(decodeURIComponent(link.hash.slice(1))); }
+          catch (_) { return null; }
+        });
+        const desktop = matchMedia('(min-width: 1024px)');
+        const sync = () => { toc.open = desktop.matches; };
+        sync();
+        desktop.addEventListener('change', sync);
+        let queued = false;
+        let previous = -1;
+        function update() {
+          queued = false;
+          let active = headings.findIndex(Boolean);
+          for (let i = 0; i < headings.length; i++) {
+            if (headings[i] && headings[i].getBoundingClientRect().top <= 96) active = i;
+          }
+          if (active === previous) return;
+          previous = active;
+          links.forEach((link, i) => {
+            if (i === active) link.setAttribute('aria-current', 'location');
+            else link.removeAttribute('aria-current');
+          });
+        }
+        function schedule() {
+          if (!queued) { queued = true; requestAnimationFrame(update); }
+        }
+        window.addEventListener('scroll', schedule, {passive:true});
+        window.addEventListener('resize', schedule);
+        window.addEventListener('hashchange', schedule);
+        update();
+      })();
+    </script>
     {{& theme.body}}
     {{& page_assets.body}}
     <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>

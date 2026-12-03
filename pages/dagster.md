@@ -3,7 +3,8 @@ slug: /dagster
 title: Dagster
 description: Deploying Dagster on Ubuntu with Python 3.12.9, Systemd, and Tailscale
 allow_html: true
-template: page.html
+options_toc: true
+template: article.html
 ---
 
 
