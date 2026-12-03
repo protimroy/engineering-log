@@ -9,7 +9,7 @@
     <link rel="stylesheet" type="text/css" href="/engineering-log/component.css" />
     <style>.navbar-menu { box-shadow: none; }</style>
     <link rel="stylesheet" href="/engineering-log/assets/scientific-publishing-46ef7ac043ef.css">
-    <link rel="stylesheet" href="/engineering-log/assets/site-design-1fbc333d5765.css">
+    <link rel="stylesheet" href="/engineering-log/assets/site-design-6d966853c910.css">
   
 <!-- goku-discovery:start -->
 <link rel="canonical" href="https://www.protimroy.com/engineering-log/ai-assisted-research-lab/">
@@ -56,13 +56,13 @@
         </h1>
         <!-- Page metadata is exposed through discovery and SEO, not a visible debug table. -->
         
-        <p class="subtitle" >Part I: research strategy, experimental velocity, compute allocation, and evidence governance for an independent AI research lab.</p>
+        <p class="subtitle" style="font-size:95%;" >Part I: research strategy, experimental velocity, compute allocation, and evidence governance for an independent AI research lab.</p>
         <div class="article-content">
-          <details class="article-toc">
+          <details class="article-toc" open>
             <summary>Contents</summary>
             <div class="toc-inner"><nav class="table-of-contents"><p class="menu-label">Contents</p><ul class="menu-list"><li class="toc-level-6"><a href="#the-engineering-problem">The engineering problem</a></li><li class="toc-level-6"><a href="#what-can-be-borrowed-from-frontier-laboratories">What can be borrowed from frontier laboratories?</a></li><li class="toc-level-6"><a href="#strategy-a-portfolio-of-independent-mechanisms">Strategy: a portfolio of independent mechanisms</a></li><li class="toc-level-6"><a href="#the-compute-envelope">The compute envelope</a></li><li class="toc-level-6"><a href="#the-operating-architecture">The operating architecture</a></li><li class="toc-level-6"><a href="#two-experimental-lanes">Two experimental lanes</a></li><li class="toc-level-6"><a href="#concurrency-isolation-and-reproducibility">Concurrency, isolation and reproducibility</a></li><li class="toc-level-6"><a href="#resource-allocation-and-measurement">Resource allocation and measurement</a></li><li class="toc-level-6"><a href="#research-operating-cadence">Research operating cadence</a></li><li class="toc-level-6"><a href="#implementation-sequence">Implementation sequence</a></li><li class="toc-level-6"><a href="#references-and-further-reading">References and further reading</a></li></ul></nav></div>
           </details>
-          <section class="content" >
+          <section class="content" style="font-size:75%;" >
             <p>
 <a href="/engineering-log/engineering-log/ai-assisted-research-lab-thread/">← Engineering thread index</a></p><p>
 <strong>Protim Roy · December 1, 2026</strong></p><p>
@@ -259,6 +259,43 @@ Anthropic, <a href="https://www.anthropic.com/research/engineering-challenges-in
         <footer class="site-footer"><a href="https://www.protimroy.com/">Protim Roy</a> © 2026 · Built with <a href="https://github.com/sea-grass/goku">Goku</a></footer>
       </div>
     </section>
+    <script>
+      (() => {
+        const toc = document.querySelector('.article-toc');
+        if (!toc) return;
+        const links = [...toc.querySelectorAll('.table-of-contents a[href^="#"]')];
+        const headings = links.map(link => {
+          try { return document.getElementById(decodeURIComponent(link.hash.slice(1))); }
+          catch (_) { return null; }
+        });
+        const desktop = matchMedia('(min-width: 1024px)');
+        const sync = () => { toc.open = desktop.matches; };
+        sync();
+        desktop.addEventListener('change', sync);
+        let queued = false;
+        let previous = -1;
+        function update() {
+          queued = false;
+          let active = headings.findIndex(Boolean);
+          for (let i = 0; i < headings.length; i++) {
+            if (headings[i] && headings[i].getBoundingClientRect().top <= 96) active = i;
+          }
+          if (active === previous) return;
+          previous = active;
+          links.forEach((link, i) => {
+            if (i === active) link.setAttribute('aria-current', 'location');
+            else link.removeAttribute('aria-current');
+          });
+        }
+        function schedule() {
+          if (!queued) { queued = true; requestAnimationFrame(update); }
+        }
+        window.addEventListener('scroll', schedule, {passive:true});
+        window.addEventListener('resize', schedule);
+        window.addEventListener('hashchange', schedule);
+        update();
+      })();
+    </script>
     <script src="/engineering-log/htmx.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/lib/highlight.min.js"></script><script>document.addEventListener('DOMContentLoaded', function () { if (window.hljs) { window.hljs.highlightAll(); } });</script>
     <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>

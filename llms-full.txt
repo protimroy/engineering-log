@@ -286,6 +286,8 @@ Rendered public text (figures and interactive behavior may be omitted):
 
 Deploying Dagster on Ubuntu with Python 3.12.9, Systemd, and Tailscale
 
+Contents
+
 ###### In this guide, I’ll walk you through how I deployed Dagster (https://dagster.io/), a powerful data orchestration platform, on an Ubuntu server using:
 
 -  Python 3.12.9 (via source build)
@@ -464,3 +466,5 @@ When pipelines goes down, sensors should be able to detect the failure and trigg
 Date: 2025-04-08
 
 Tags: dagster, python, data engineering, data orchestration, ubuntu, systemd, tailscale
+
+ Protim Roy (https://www.protimroy.com/) © 2026 · Built with Goku (https://github.com/sea-grass/goku)

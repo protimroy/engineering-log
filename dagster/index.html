@@ -9,7 +9,7 @@
     <link rel="stylesheet" type="text/css" href="/engineering-log/component.css" />
     <style>.navbar-menu { box-shadow: none; }</style>
     <link rel="stylesheet" href="/engineering-log/assets/scientific-publishing-46ef7ac043ef.css">
-    <link rel="stylesheet" href="/engineering-log/assets/site-design-1fbc333d5765.css">
+    <link rel="stylesheet" href="/engineering-log/assets/site-design-6d966853c910.css">
   
 <!-- goku-discovery:start -->
 <link rel="canonical" href="https://www.protimroy.com/engineering-log/dagster/">
@@ -56,9 +56,14 @@
         </h1>
         <!-- Page metadata is exposed through discovery and SEO, not a visible debug table. -->
         
-        <p class="subtitle" >Deploying Dagster on Ubuntu with Python 3.12.9, Systemd, and Tailscale</p>
-        <section class="content" >
-          <h6 id="in-this-guide-i-ll-walk-you-through-how-i-deployed-dagster-a-powerful-data-orchestration-platform-on-an-ubuntu-server-using">In this guide, I’ll walk you through how I deployed <a href="https://dagster.io/">Dagster</a>, a powerful data orchestration platform, on an Ubuntu server using:</h6>
+        <p class="subtitle" style="font-size:95%;" >Deploying Dagster on Ubuntu with Python 3.12.9, Systemd, and Tailscale</p>
+        <div class="article-content">
+          <details class="article-toc" open>
+            <summary>Contents</summary>
+            <div class="toc-inner"><nav class="table-of-contents"><p class="menu-label">Contents</p><ul class="menu-list"><li class="toc-level-6"><a href="#in-this-guide-i-ll-walk-you-through-how-i-deployed-dagster-a-powerful-data-orchestration-platform-on-an-ubuntu-server-using">In this guide, I’ll walk you through how I deployed Dagster, a powerful data orchestration platform, on an Ubuntu server using:</a></li><li class="toc-level-6"><a href="#pre-requisites">Pre-requisites</a></li><li class="toc-level-6"><a href="#install-python-3-12-9-from-source">Install Python 3.12.9 from source</a></li><li class="toc-level-6"><a href="#create-a-virtual-environment">Create a virtual environment</a></li><li class="toc-level-6"><a href="#install-dagster-example-project-and-dependencies">Install Dagster, example project, and dependencies</a></li><li class="toc-level-6"><a href="#set-up-dagster-home">Set Up DAGSTER_HOME</a></li><li class="toc-level-6"><a href="#configure-systemd-services">Configure systemd services</a></li><li class="toc-level-6"><a href="#create-your-dagster-workspace">Create your Dagster workspace</a></li><li class="toc-level-6"><a href="#enable-secure-remote-access-via-tailscale">Enable secure remote access via Tailscale</a></li><li class="toc-level-6"><a href="#conclusion">Conclusion</a></li></ul></nav></div>
+          </details>
+          <section class="content" style="font-size:75%;" >
+            <h6 id="in-this-guide-i-ll-walk-you-through-how-i-deployed-dagster-a-powerful-data-orchestration-platform-on-an-ubuntu-server-using">In this guide, I’ll walk you through how I deployed <a href="https://dagster.io/">Dagster</a>, a powerful data orchestration platform, on an Ubuntu server using:</h6>
 <ul>
 <li>
 Python 3.12.9 (via source build)</li><li>
@@ -199,11 +204,53 @@ A functioning example ETL pipeline with schedules and assets</li></ul>
 This setup is a great starting point for building and deploying your data pipelines. You can now extend this to include more complex workflows, integrate with other data sources, and scale as needed.<br>Dagster sensors and schedules can be added to trigger jobs based on external events or time intervals, making it a powerful tool for data orchestration.<br>When pipelines goes down, sensors should be able to detect the failure and trigger alerts or retries. \</p><p>
 Author: <a href="https://www.protimroy.com">Protim Roy</a> with help from some LLM <br>Date: 2025-04-08</p><pre><code>Tags: dagster, python, data engineering, data orchestration, ubuntu, systemd, tailscale
 </code></pre>
-        </section>
+          </section>
+          
+        </div>
+        <footer class="site-footer"><a href="https://www.protimroy.com/">Protim Roy</a> © 2026 · Built with <a href="https://github.com/sea-grass/goku">Goku</a></footer>
       </div>
     </section>
+    <script>
+      (() => {
+        const toc = document.querySelector('.article-toc');
+        if (!toc) return;
+        const links = [...toc.querySelectorAll('.table-of-contents a[href^="#"]')];
+        const headings = links.map(link => {
+          try { return document.getElementById(decodeURIComponent(link.hash.slice(1))); }
+          catch (_) { return null; }
+        });
+        const desktop = matchMedia('(min-width: 1024px)');
+        const sync = () => { toc.open = desktop.matches; };
+        sync();
+        desktop.addEventListener('change', sync);
+        let queued = false;
+        let previous = -1;
+        function update() {
+          queued = false;
+          let active = headings.findIndex(Boolean);
+          for (let i = 0; i < headings.length; i++) {
+            if (headings[i] && headings[i].getBoundingClientRect().top <= 96) active = i;
+          }
+          if (active === previous) return;
+          previous = active;
+          links.forEach((link, i) => {
+            if (i === active) link.setAttribute('aria-current', 'location');
+            else link.removeAttribute('aria-current');
+          });
+        }
+        function schedule() {
+          if (!queued) { queued = true; requestAnimationFrame(update); }
+        }
+        window.addEventListener('scroll', schedule, {passive:true});
+        window.addEventListener('resize', schedule);
+        window.addEventListener('hashchange', schedule);
+        update();
+      })();
+    </script>
     <script src="/engineering-log/htmx.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/highlight.js@11.10.0/lib/highlight.min.js"></script><script>document.addEventListener('DOMContentLoaded', function () { if (window.hljs) { window.hljs.highlightAll(); } });</script>
+    <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@observablehq/plot@0.6.17/dist/plot.umd.min.js"></script>
     <script src="/engineering-log/component.js"></script>
   <!-- goku-analytics:start -->
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token":"0113ffd92a434fc4a0b409ad6364b8b9"}'></script><!-- End Cloudflare Web Analytics -->
