@@ -11,10 +11,6 @@ Rendered public text (figures and interactive behavior may be omitted):
 
 Notes on engineering, software systems, design, and research infrastructure.
 
-  |  Building an AI-Assisted Research Lab (https://www.protimroy.com/engineering-log/ai-assisted-research-lab-thread/) Research strategy, compute constraints, agent orchestration and experimental infrastructure December 1, 2026  
-
-  |  Designing a Compute-Constrained, AI-Assisted Research Lab (https://www.protimroy.com/engineering-log/ai-assisted-research-lab/) Part I — Strategy, operational architecture and evidence governance December 1, 2026  
-
   | April 2025 
 
   |  Data Engineering (https://www.protimroy.com/engineering-log/dagster/) Setting up Dagster for data ingestion. April 8, 2025  
