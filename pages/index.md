@@ -8,25 +8,6 @@ template: page.html
 ---
 
 <table class="engineering-index">
-  <tbody>
-    <tr class="postcontainer series-head">
-      <td>
-        <span class="post_title"><a href="/engineering-log/ai-assisted-research-lab-thread/">Building an AI-Assisted Research Lab</a></span>
-        <span class="post_text">Research strategy, compute constraints, agent orchestration and experimental infrastructure</span>
-        <time class="post_date" datetime="2026-12-01">December 1, 2026</time>
-      </td>
-    </tr>
-    <tr class="postcontainer series-chapter">
-      <td>
-        <span class="post_title"><a href="/engineering-log/ai-assisted-research-lab/">Designing a Compute-Constrained, AI-Assisted Research Lab</a></span>
-        <span class="post_text">Part I — Strategy, operational architecture and evidence governance</span>
-        <time class="post_date" datetime="2026-12-01">December 1, 2026</time>
-      </td>
-    </tr>
-  </tbody>
-</table>
-
-<table class="engineering-index">
   <thead>
     <tr>
       <th>April 2025</th>
